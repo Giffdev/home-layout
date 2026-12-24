@@ -826,7 +826,7 @@ export function railing(k: Kit, g: T.Object3D, a: Point, b: Point, height = 36) 
   rail.position.set(a.x, 0, a.z)
   rail.rotation.y = -Math.atan2(b.z - a.z, b.x - a.x)
   g.add(rail)
-  const sections = Math.max(1, Math.ceil(length / 74))
+  const sections = Math.max(1, Math.ceil(length / 100))
   const parts: [V3, V3][] = [
     [
       [length / 2, height - 0.7, 0],
@@ -841,12 +841,15 @@ export function railing(k: Kit, g: T.Object3D, a: Point, b: Point, height = 36) 
       [length, 1.3, 1.3],
     ],
   ]
-  const count = Math.max(1, Math.round(length / 4.4))
-  for (let n = 0; n < count; n++)
-    parts.push([
-      [((n + 0.5) * length) / count, height / 2, 0],
-      [0.72, height - 6, 0.72],
-    ])
+  // Balusters as far apart as the building code allows, evenly between the posts.
+  const bay = length / sections,
+    gaps = Math.ceil((bay - 1.78) / 4.8)
+  for (let s = 0; s < sections; s++)
+    for (let n = 1; n < gaps; n++)
+      parts.push([
+        [s * bay + 1.25 + ((bay - 2.5) * n) / gaps, height / 2, 0],
+        [0.72, height - 6, 0.72],
+      ])
   for (let n = 0; n <= sections; n++) {
     const x = clamp((length * n) / sections, 1.2, length - 1.2)
     parts.push([
