@@ -341,25 +341,32 @@ export function lantern(k: Kit, g: T.Object3D, x: number, y: number, z: number, 
     }).rotateY(Math.PI)
   })
   k.add(light, plate, metal, 0, 2, 0)
-  // The lamp hangs from the roof.
-  const bulb = k.geometry(
-    'lantern-bulb',
-    () =>
-      new T.LatheGeometry(
-        [
-          [0, -4.9],
-          [0.7, -4.75],
-          [1.1, -4.2],
-          [1.19, -3.6],
-          [1.04, -2.9],
-          [0.72, -2.1],
-          [0.6, -1.3],
-          [0.55, 1.8],
-        ].map(([a, b]) => new T.Vector2(a, b)),
-        18,
-      ),
-  )
-  k.add(light, bulb, 'porcelain', 0, 0, out)
+  // An ordinary round bulb hangs upside down from a socket under the roof: a frosted globe on a plastic collar.
+  const turned = (key: string, line: [r: number, y: number][]) =>
+    k.geometry(`lantern-${key}`, () => {
+      const curve = new T.SplineCurve(line.map(([r, h]) => new T.Vector2(r, h)))
+      return new T.LatheGeometry(curve.getPoints(18), k.tabletWalk ? 20 : 32)
+    })
+  const globe = turned('globe', [
+    [0, -2.88],
+    [0.48, -2.79],
+    [0.86, -2.57],
+    [1.15, -2.22],
+    [1.32, -1.78],
+    [1.34, -1.36],
+    [1.24, -0.88],
+    [1.07, -0.42],
+    [0.98, -0.15],
+  ])
+  const collar = turned('collar', [
+    [0.96, -0.16],
+    [0.8, 0.4],
+    [0.67, 0.95],
+    [0.6, 1.3],
+  ])
+  k.add(light, globe, 'porcelain', 0, 0, out)
+  k.add(light, collar, k.tint('porcelain', 0.86), 0, 0, out)
+  k.cylinder(light, 0, 2.2, out, 0.74, 2, 'smoke')
 }
 
 const bare = (position: number[]) => {

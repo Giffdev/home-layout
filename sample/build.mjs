@@ -421,17 +421,39 @@ const record = (id, name, room, model, paid, purchased, rest = {}) => ({
   ...rest,
 })
 const inventory = [
-  record('tv', 'Television · 65 in', 'living', 'Example OLED 65', 1499, '2024-11-29'),
-  record('speakers', 'Floorstanding speakers', 'living', 'Example Tower 40', 1180, '2023-05-14', { qty: 2 }),
-  record('sofa', 'Three-seat sofa', 'living', 'Example Harbor', 1650, '2022-08-03'),
-  record('table', 'Oak dining table', 'dining', 'Example Mill 72', 890, '2022-08-03'),
-  record('fridge', 'French door refrigerator', 'kitchen', 'Example Frost 28', 2199, '2021-03-20'),
-  record('range', 'Gas range', 'kitchen', 'Example Flame 30', 1349, '2021-03-20'),
-  record('monitors', 'Desktop monitors · 27 in', 'study', 'Example View 27', 640, '2025-01-11', { qty: 2 }),
-  record('guitar', 'Acoustic guitar', 'study', 'Example Dreadnought', 725, '2019-12-24'),
-  record('piano', 'Digital piano', 'study', 'Example Stage 88', 999, '2020-06-07'),
-  record('grill', 'Gas grill', 'patio', 'Example Ember 3', 579, '2023-06-18'),
-  record('firepit', 'Gas fire pit', 'garden', 'Example Hearth 46', 830, '2024-04-27'),
+  record('tv', 'Television · 65 in', 'living', 'Example OLED 65', 1499, '2024-11-29', {
+    category: 'TV & gaming',
+  }),
+  record('speakers', 'Floorstanding speakers', 'living', 'Example Tower 40', 1180, '2023-05-14', {
+    qty: 2,
+    category: 'Home audio',
+  }),
+  record('sofa', 'Three-seat sofa', 'living', 'Example Harbor', 1650, '2022-08-03', {
+    category: 'Furniture',
+  }),
+  record('table', 'Oak dining table', 'dining', 'Example Mill 72', 890, '2022-08-03', {
+    category: 'Furniture',
+  }),
+  record('fridge', 'French door refrigerator', 'kitchen', 'Example Frost 28', 2199, '2021-03-20', {
+    category: 'Appliances',
+  }),
+  record('range', 'Gas range', 'kitchen', 'Example Flame 30', 1349, '2021-03-20', { category: 'Appliances' }),
+  record('monitors', 'Desktop monitors · 27 in', 'study', 'Example View 27', 640, '2025-01-11', {
+    qty: 2,
+    category: 'Electronics',
+  }),
+  record('guitar', 'Acoustic guitar', 'study', 'Example Dreadnought', 725, '2019-12-24', {
+    category: 'Instruments & pro audio',
+  }),
+  record('piano', 'Digital piano', 'study', 'Example Stage 88', 999, '2020-06-07', {
+    category: 'Instruments & pro audio',
+  }),
+  record('grill', 'Gas grill', 'patio', 'Example Ember 3', 579, '2023-06-18', {
+    category: 'Outdoor & tools',
+  }),
+  record('firepit', 'Gas fire pit', 'garden', 'Example Hearth 46', 830, '2024-04-27', {
+    category: 'Outdoor & tools',
+  }),
 ]
 
 const measured = (value) => ({ value })

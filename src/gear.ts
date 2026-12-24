@@ -435,7 +435,7 @@ export function batteryBackup(k: Kit, g: T.Object3D, { w, d, h }: Item) {
 }
 
 // Square-legged table with a molded top over plain boards that end in a bead. The legs turn into round feet, and there is
-// no drawer or shelf.
+// no handle or shelf.
 export function printerTable(k: Kit, g: T.Object3D, { w, d, h, finish }: Item) {
   k.box(g, 0, h - 0.45, 0, w, 0.9, d, finish, 0.28)
   k.box(g, 0, h - 1.2, 0, w - 0.9, 0.6, d - 0.9, finish, 0.15)

@@ -35,6 +35,14 @@ const fixture = {
       paidCents: 120740,
       purchasedFrom: 'hidden seller',
       purchaseNote: 'hidden shipping details',
+      category: 'Electronics',
+      retail: {
+        cents: 777700,
+        seller: 'hidden shop',
+        source: 'https://example.org/hidden',
+        checked: '2026-12-24',
+        basis: 'new',
+      },
       discogs: {
         releaseId: '654321',
         artist: 'hidden artist',
@@ -93,7 +101,7 @@ test('only the saved layout and display data are sent to a viewer', () => {
   const snapshot = viewerProject({ ...fixture, publicRecord: { finished: 1234, garage: 432, lot: 6543 } })
   assert.doesNotMatch(
     JSON.stringify(snapshot),
-    /hidden|inventory|readings|checks|serial|evidence|paidCents|purchased|orderNumber|currency|discogs|product|1234|432|654321/,
+    /hidden|inventory|readings|checks|serial|evidence|paidCents|purchased|orderNumber|currency|discogs|product|category|retail|7777|1234|432|654321/,
   )
   const loaded = readProject(snapshot)
   assert.deepEqual(loaded.publicRecord, { lot: 6543 })

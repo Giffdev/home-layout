@@ -1,10 +1,19 @@
 import { Download, FileSpreadsheet, FileUp, PackageOpen, Pencil, Plus, Search, Trash2, X } from 'lucide-react'
 import { useState, type ChangeEvent } from 'react'
 import writeXlsxFile, { type SheetData } from 'write-excel-file'
-import { zipSync } from 'fflate'
+import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate'
 import { checkNotes, needsReview, previewGames } from './boardGames.ts'
 import { Button, IconButton, Modal } from './ui.tsx'
-import { inventoryNameLimit, priceCents, productSize, uid, type Asset, type Project } from './model.ts'
+import {
+  categories,
+  categoryOf,
+  inventoryNameLimit,
+  priceCents,
+  productSize,
+  uid,
+  type Asset,
+  type Project,
+} from './model.ts'
 import { download, message } from './files.ts'
 
 async function evidence(file: File): Promise<Asset['evidence'][number]> {
@@ -39,28 +48,46 @@ const evidencePath = (a: Asset, n: number) => `Evidence/${a.id}/${n + 1}.${a.evi
 const decode = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0))
 const location = (doc: Project, a: Asset) => doc.rooms.find((r) => r.id === a.room)?.name ?? 'Unassigned'
 const money = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+const day = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' })
+type Retail = NonNullable<Asset['retail']>
+const priceTypes = {
+  new: 'Store price, new',
+  similar: 'Store price, current version',
+  list: 'Last list price',
+} satisfies Record<Retail['basis'], string>
+const usd = (cents: number) => `$${money.format(cents / 100)}`
+const checked = (r: Retail) => day.format(new Date(r.checked))
+
+// Column 1 is A, 27 is AA.
+const letters = (n: number): string =>
+  n > 26 ? letters(Math.floor((n - 1) / 26)) + letters(((n - 1) % 26) + 1) : String.fromCharCode(64 + n)
 
 async function exportList(doc: Project, bundle: boolean) {
-  const withGames = doc.inventory.some((a) => a.bggId)
+  // The files themselves only come with the backup, so only there does a list of them help.
+  const withEvidence = bundle && doc.inventory.some((a) => a.evidence.length)
   const withMusic = doc.inventory.some((a) => a.discogs)
   const withSpecs = doc.inventory.some((a) => a.product)
   const withPurchases = doc.inventory.some(
-    (a) => a.paidCents !== undefined || a.purchasedFrom || a.orderNumber,
+    (a) => a.paidCents !== undefined || a.retail || a.purchasedFrom || a.orderNumber,
   )
+  const withRetail = doc.inventory.some((a) => a.retail && a.paidCents === undefined)
+  const withCategories = doc.inventory.some(categoryOf)
   const withNotes = doc.inventory.some((a) => a.purchaseNote)
   const headers = [
     'Record ID',
+    ...(withCategories ? ['Category'] : []),
     'Room',
     'Item',
     'Model',
     'Quantity',
     'Serial number(s)',
     'Purchase date',
-    'Evidence files',
-    ...(withGames ? ['BGG type', 'BGG game ID', 'Shelf', 'Quantity / ownership notes'] : []),
-    ...(withPurchases ? ['Price paid', 'Currency', 'Purchased from', 'Order number'] : []),
+    ...(withEvidence ? ['Evidence files'] : []),
+    ...(withPurchases
+      ? ['Total price (all units)', 'Currency', 'Price type', 'Purchased from', 'Order number']
+      : []),
     ...(withNotes ? ['Purchase note'] : []),
-    ...(withMusic && !withGames ? ['Shelf'] : []),
+    ...(withRetail ? ['Store price source'] : []),
     ...(withSpecs
       ? ['Product width', 'Product depth', 'Product height', 'Unit', 'Finish', 'Size basis', 'Product source']
       : []),
@@ -75,7 +102,8 @@ async function exportList(doc: Project, bundle: boolean) {
         ]
       : []),
   ]
-  const priceColumn = headers.indexOf('Price paid')
+  const priceColumn = headers.indexOf('Total price (all units)')
+  const nameColumn = headers.indexOf('Item')
   const data: SheetData = [
     headers.map((value) => ({
       value,
@@ -94,18 +122,33 @@ async function exportList(doc: Project, bundle: boolean) {
       if (bundle) files[path] = decode(file.content)
       return path
     })
-    const fields = [a.id, location(doc, a), a.name, a.model, a.qty, a.serial, a.purchased, paths.join('\n')]
-    if (withGames)
-      fields.push(a.bggType ?? '', a.bggId ?? '', a.shelf ?? '', a.bggCheck ? checkNotes[a.bggCheck] : '')
+    // A purchase always counts first. The store price only stands in where none is known.
+    const store = a.paidCents === undefined ? a.retail : undefined
+    const total = store ? store.cents * a.qty : a.paidCents
+    const source = store
+      ? `${a.qty > 1 ? `${a.qty} × ${usd(store.cents)} at ` : ''}${store.seller}, ${checked(store)}${store.note ? ` (${store.note})` : ''}\n${store.source}`
+      : ''
+    const fields = [
+      a.id,
+      ...(withCategories ? [categoryOf(a) ?? ''] : []),
+      location(doc, a),
+      a.name,
+      a.model,
+      a.qty,
+      a.serial,
+      a.purchased,
+    ]
+    if (withEvidence) fields.push(paths.join('\n'))
     if (withPurchases)
       fields.push(
-        a.paidCents === undefined ? '' : a.paidCents / 100,
-        a.currency ?? '',
+        total === undefined ? '' : total / 100,
+        store ? 'USD' : (a.currency ?? ''),
+        store ? priceTypes[store.basis] : a.paidCents === undefined ? '' : 'Paid',
         a.purchasedFrom ?? '',
         a.orderNumber ?? '',
       )
     if (withNotes) fields.push(a.purchaseNote ?? '')
-    if (withMusic && !withGames) fields.push(a.shelf ?? '')
+    if (withRetail) fields.push(source)
     if (withSpecs) {
       const ref = a.product
       fields.push(
@@ -134,18 +177,18 @@ async function exportList(doc: Project, bundle: boolean) {
         type: typeof value === 'number' ? Number : String,
         value,
         format: column === priceColumn && typeof value === 'number' ? '#,##0.00;(#,##0.00);"-"' : undefined,
-        backgroundColor: needsReview(a) ? '#FFF1D8' : index % 2 ? '#F7F4EF' : '#FFFFFF',
-        fontWeight: column === 2 ? 'bold' : undefined,
+        backgroundColor: index % 2 ? '#F7F4EF' : '#FFFFFF',
+        fontWeight: column === nameColumn ? 'bold' : undefined,
         alignVertical: 'center',
         wrap: true,
         height: Math.max(
           36,
-          paths.length * 17,
+          withEvidence ? paths.length * 17 : 0,
           Math.ceil(a.name.length / 36) * 18,
-          Math.ceil((a.shelf?.length ?? 0) / 28) * 17,
           Math.ceil((a.purchasedFrom?.length ?? 0) / 32) * 17,
           Math.ceil((a.orderNumber?.length ?? 0) / 18) * 17,
           Math.ceil((a.purchaseNote?.length ?? 0) / 42) * 18,
+          source.split('\n').reduce((n, line) => n + Math.ceil(line.length / 54), 0) * 17,
           Math.ceil((a.discogs?.format.length ?? 0) / 38) * 18,
           Math.ceil((a.discogs?.label.length ?? 0) / 38) * 18,
           Math.ceil((a.product?.source.length ?? 0) / 49) * 18,
@@ -158,17 +201,17 @@ async function exportList(doc: Project, bundle: boolean) {
     sheet: 'Home inventory',
     columns: [
       38,
+      ...(withCategories ? [25] : []),
       24,
       47,
       26,
       12,
       30,
       18,
-      52,
-      ...(withGames ? [16, 18, 33, 45] : []),
-      ...(withPurchases ? [18, 14, 40, 23] : []),
+      ...(withEvidence ? [52] : []),
+      ...(withPurchases ? [25, 14, 29, 40, 23] : []),
       ...(withNotes ? [54] : []),
-      ...(withMusic && !withGames ? [33] : []),
+      ...(withRetail ? [68] : []),
       ...(withSpecs ? [18, 18, 18, 10, 32, 50, 68] : []),
       ...(withMusic ? [38, 30, 50, 50, 23, 51] : []),
     ].map((width) => ({ width })),
@@ -177,11 +220,22 @@ async function exportList(doc: Project, bundle: boolean) {
     stickyRowsCount: 1,
     orientation: 'landscape',
   })
+  // Filter buttons on the header row, which the library has no setting for.
+  const book = unzipSync(new Uint8Array(await workbook.arrayBuffer()))
+  const sheet = 'xl/worksheets/sheet1.xml'
+  const corner = `${letters(headers.length)}${data.length}`
+  book[sheet] = strToU8(
+    strFromU8(book[sheet]).replace('</sheetData>', `</sheetData><autoFilter ref="A1:${corner}"/>`),
+  )
+  const file = new Uint8Array(zipSync(book))
   if (!bundle) {
-    download(workbook, 'Inventory.xlsx')
+    download(
+      new Blob([file], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }),
+      'Inventory.xlsx',
+    )
     return
   }
-  files['Inventory.xlsx'] = new Uint8Array(await workbook.arrayBuffer())
+  files['Inventory.xlsx'] = file
   download(
     new Blob([new Uint8Array(zipSync(files, { level: 1 }))], { type: 'application/zip' }),
     'Inventory with evidence.zip',
@@ -291,15 +345,15 @@ export function Inventory({ doc, update, report }: Props) {
   const review = games.filter(needsReview)
   const groups = [
     { id: 'all', label: 'All', items: doc.inventory },
-    { id: 'home', label: 'Home', items: doc.inventory.filter((a) => !a.bggId && !a.discogs) },
+    ...categories
+      .map((name) => ({
+        id: name as string,
+        label: name as string,
+        items: doc.inventory.filter((a) => categoryOf(a) === name),
+      }))
+      .filter((g) => g.items.length),
     ...(sized.length ? [{ id: 'specs', label: 'Product specs', items: sized }] : []),
-    ...(music.length ? [{ id: 'music', label: 'Music', items: music }] : []),
-    ...(games.length
-      ? [
-          { id: 'games', label: 'Games & expansions', items: games },
-          { id: 'review', label: 'Review', items: review },
-        ]
-      : []),
+    ...(review.length ? [{ id: 'review', label: 'Review', items: review }] : []),
   ]
   const group = groups.find((g) => g.id === category) ?? groups[0]
   const rows = group.items.filter((a) =>
@@ -314,6 +368,8 @@ export function Inventory({ doc, update, report }: Props) {
       a.purchasedFrom,
       a.orderNumber,
       a.purchaseNote,
+      a.paidCents === undefined ? a.retail?.seller : undefined,
+      categoryOf(a),
       location(doc, a),
       a.shelf,
       a.bggType,
@@ -399,7 +455,7 @@ export function Inventory({ doc, update, report }: Props) {
           </div>
         </header>
         <div className="inventory-tools">
-          {!!(games.length || music.length || sized.length) && (
+          {groups.length > 1 && (
             <div className="inventory-filters">
               {groups.map((g) => (
                 <button key={g.id} aria-pressed={group.id === g.id} onClick={() => setCategory(g.id)}>
@@ -426,13 +482,14 @@ export function Inventory({ doc, update, report }: Props) {
             Published product sizes, not measured clearances. Check the installed orientation, cables, handles
             and door swings separately. Exports include all records.
           </p>
-        ) : group.id === 'music' ? (
+        ) : group.id === 'Media' ? (
           <p className="inventory-note">
-            One entry per Discogs release, not per disc. Sets count once. Prices and condition are not
-            inferred. Exports include all records.
+            One entry per Discogs release, not per disc. Sets count once. Condition is not recorded. Exports
+            include all records.
           </p>
         ) : (
-          games.length > 0 && (
+          games.length > 0 &&
+          ['all', 'Board games', 'review'].includes(group.id) && (
             <p className="inventory-note">
               {group.id === 'review'
                 ? 'Check repeated entries and conflicting ownership before using these counts.'
@@ -493,9 +550,26 @@ export function Inventory({ doc, update, report }: Props) {
                     )}
                     {a.paidCents !== undefined && (
                       <small>
-                        {a.currency ? `${a.currency} ` : ''}
+                        Paid {a.currency ? `${a.currency} ` : ''}
                         {money.format(a.paidCents / 100)}
+                        {a.qty > 1 && ` in total for ${a.qty}`}
                         {!a.currency && ' · Currency not set'}
+                      </small>
+                    )}
+                    {a.paidCents === undefined && a.retail && (
+                      <small>
+                        {priceTypes[a.retail.basis]} {usd(a.retail.cents * a.qty)}
+                        {a.qty > 1 && ` for ${a.qty}, ${usd(a.retail.cents)} each`} ·{' '}
+                        <a
+                          className="collection-link"
+                          href={a.retail.source}
+                          onClick={(e) => e.stopPropagation()}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          {a.retail.seller}
+                        </a>
+                        , {checked(a.retail)}
                       </small>
                     )}
                     {(a.purchasedFrom || a.orderNumber) && (
@@ -556,7 +630,7 @@ export function Inventory({ doc, update, report }: Props) {
               p.inventory.push(...games)
             })
             setImporting(false)
-            setCategory('games')
+            setCategory('Board games')
             setFilter('')
             report(`Added ${games.length} records. Save the project to keep them.`)
           }}
@@ -624,6 +698,20 @@ export function Inventory({ doc, update, report }: Props) {
                 />
               </label>
               <label>
+                Category
+                <select
+                  value={categoryOf(edit) ?? ''}
+                  onChange={(e) =>
+                    setEdit({ ...edit, category: categories.find((name) => name === e.target.value) })
+                  }
+                >
+                  <option value="">Not set</option>
+                  {categories.map((name) => (
+                    <option key={name}>{name}</option>
+                  ))}
+                </select>
+              </label>
+              <label>
                 Model
                 <input value={edit.model} onChange={(e) => setEdit({ ...edit, model: e.target.value })} />
               </label>
@@ -685,7 +773,7 @@ export function Inventory({ doc, update, report }: Props) {
                 />
               </label>
               <label>
-                Price paid
+                Total paid, all units
                 <input
                   name="paid"
                   inputMode="decimal"
@@ -719,6 +807,21 @@ export function Inventory({ doc, update, report }: Props) {
                 />
               </label>
             </div>
+            {edit.retail && (
+              <div className="hint">
+                {priceTypes[edit.retail.basis]}: {usd(edit.retail.cents)}
+                {edit.qty > 1 && ' each'} at{' '}
+                <a className="collection-link" href={edit.retail.source} target="_blank" rel="noreferrer">
+                  {edit.retail.seller}
+                </a>
+                , {checked(edit.retail)}. Used until you enter what you paid.
+                {edit.retail.note && ` ${edit.retail.note}.`}
+                <br />
+                <Button variant="ghost" onClick={() => setEdit({ ...edit, retail: undefined })}>
+                  Remove store price
+                </Button>
+              </div>
+            )}
             {edit.product && (
               <div className="hint">
                 {productSize(edit.product)}

@@ -71,8 +71,14 @@ was. `kinds` in `src/model.ts` lists what can be drawn; anything else can be a `
 
 ## Inventory
 
-Records hold a name, room, model, serial number, price, seller, order number, purchase note and attachments. An item
+Records hold a name, category, room, model, serial number, seller, order number, purchase note and attachments. An item
 points to its record with `inventoryId`. The read-only walkthrough never includes any of it.
+
+`paidCents` is what was paid for all units of a record together. When that isn't known, `retail` can hold what one new
+unit costs in a store: `cents` in US dollars, `seller`, `source` (a link), `checked` (the date) and `basis`, which is
+`new`, `similar` for the current version of something no longer made, or `list` for a last list price. The app and the
+spreadsheet label it as a store price, and a purchase price always takes over. `categories` in `src/model.ts` lists the
+categories.
 
 ## Public record
 

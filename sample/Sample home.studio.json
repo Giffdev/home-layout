@@ -2100,7 +2100,8 @@
       "currency": "USD",
       "purchased": "2024-11-29",
       "purchasedFrom": "Example Store",
-      "orderNumber": "EX-2499"
+      "orderNumber": "EX-2499",
+      "category": "TV & gaming"
     },
     {
       "id": "speakers",
@@ -2113,7 +2114,8 @@
       "currency": "USD",
       "purchased": "2023-05-14",
       "purchasedFrom": "Example Store",
-      "orderNumber": "EX-2180"
+      "orderNumber": "EX-2180",
+      "category": "Home audio"
     },
     {
       "id": "sofa",
@@ -2126,7 +2128,8 @@
       "currency": "USD",
       "purchased": "2022-08-03",
       "purchasedFrom": "Example Store",
-      "orderNumber": "EX-2650"
+      "orderNumber": "EX-2650",
+      "category": "Furniture"
     },
     {
       "id": "table",
@@ -2139,7 +2142,8 @@
       "currency": "USD",
       "purchased": "2022-08-03",
       "purchasedFrom": "Example Store",
-      "orderNumber": "EX-1890"
+      "orderNumber": "EX-1890",
+      "category": "Furniture"
     },
     {
       "id": "fridge",
@@ -2152,7 +2156,8 @@
       "currency": "USD",
       "purchased": "2021-03-20",
       "purchasedFrom": "Example Store",
-      "orderNumber": "EX-3199"
+      "orderNumber": "EX-3199",
+      "category": "Appliances"
     },
     {
       "id": "range",
@@ -2165,7 +2170,8 @@
       "currency": "USD",
       "purchased": "2021-03-20",
       "purchasedFrom": "Example Store",
-      "orderNumber": "EX-2349"
+      "orderNumber": "EX-2349",
+      "category": "Appliances"
     },
     {
       "id": "monitors",
@@ -2178,7 +2184,8 @@
       "currency": "USD",
       "purchased": "2025-01-11",
       "purchasedFrom": "Example Store",
-      "orderNumber": "EX-1640"
+      "orderNumber": "EX-1640",
+      "category": "Electronics"
     },
     {
       "id": "guitar",
@@ -2191,7 +2198,8 @@
       "currency": "USD",
       "purchased": "2019-12-24",
       "purchasedFrom": "Example Store",
-      "orderNumber": "EX-1725"
+      "orderNumber": "EX-1725",
+      "category": "Instruments & pro audio"
     },
     {
       "id": "piano",
@@ -2204,7 +2212,8 @@
       "currency": "USD",
       "purchased": "2020-06-07",
       "purchasedFrom": "Example Store",
-      "orderNumber": "EX-1999"
+      "orderNumber": "EX-1999",
+      "category": "Instruments & pro audio"
     },
     {
       "id": "grill",
@@ -2217,7 +2226,8 @@
       "currency": "USD",
       "purchased": "2023-06-18",
       "purchasedFrom": "Example Store",
-      "orderNumber": "EX-1579"
+      "orderNumber": "EX-1579",
+      "category": "Outdoor & tools"
     },
     {
       "id": "firepit",
@@ -2230,7 +2240,8 @@
       "currency": "USD",
       "purchased": "2024-04-27",
       "purchasedFrom": "Example Store",
-      "orderNumber": "EX-1830"
+      "orderNumber": "EX-1830",
+      "category": "Outdoor & tools"
     }
   ],
   "checks": {

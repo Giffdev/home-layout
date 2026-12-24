@@ -541,6 +541,21 @@ const piece = rect.extend({
 })
 const layout = z.object({ id, name: label, items: z.array(piece), showCars: z.boolean().default(true) })
 export const inventoryNameLimit = 512
+export const categories = [
+  'Home audio',
+  'TV & gaming',
+  'Electronics',
+  'Smart home & lighting',
+  'Instruments & pro audio',
+  'Furniture',
+  'Appliances',
+  'Home systems',
+  'Art & decor',
+  'Board games',
+  'Media',
+  'Outdoor & tools',
+  'Sports & aviation',
+] as const
 const record = z.object({
   id,
   name: z.string().trim().min(1).max(inventoryNameLimit),
@@ -583,6 +598,18 @@ const record = z.object({
   purchasedFrom: label.optional(),
   orderNumber: label.optional(),
   purchaseNote: label.optional(),
+  category: z.enum(categories).optional(),
+  // What one new unit costs in a store, looked up because no purchase price is known. Never shown as paid.
+  retail: z
+    .object({
+      cents: z.number().int().positive(),
+      seller: label,
+      source: z.url({ protocol: /^https$/ }),
+      checked: z.iso.date(),
+      basis: z.enum(['new', 'similar', 'list']),
+      note: label.optional(),
+    })
+    .optional(),
   model: z.string().default(''),
   evidence: z
     .array(
@@ -622,6 +649,9 @@ export type Opening = z.infer<typeof opening>
 export type Layout = z.infer<typeof layout>
 export type Project = z.infer<typeof project>
 export type Asset = z.infer<typeof record>
+// Imported games and records have an obvious category; everything else is set by hand.
+export const categoryOf = (a: Asset) =>
+  a.category ?? (a.bggId ? 'Board games' : a.discogs ? 'Media' : undefined)
 export function productSize(p: NonNullable<Asset['product']>) {
   return `${p.w} W${p.d === undefined ? '' : ` × ${p.d} D`} × ${p.h} H ${p.unit}`
 }
