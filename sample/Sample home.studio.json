@@ -1,0 +1,2251 @@
+{
+  "version": 1,
+  "name": "Sample home",
+  "rooms": [
+    {
+      "level": "main",
+      "y": 0,
+      "h": 102,
+      "id": "living",
+      "name": "Living room",
+      "x": 0,
+      "z": 0,
+      "w": 228,
+      "d": 186,
+      "floor": "wood",
+      "view": [
+        196,
+        160,
+        300
+      ],
+      "walls": [
+        {
+          "side": "N",
+          "street": true,
+          "openings": [
+            {
+              "id": "living-front",
+              "name": "Window",
+              "kind": "window",
+              "off": 66,
+              "w": 96,
+              "h": 60,
+              "sill": 24
+            }
+          ]
+        },
+        {
+          "side": "W",
+          "siding": true,
+          "openings": []
+        },
+        {
+          "side": "E",
+          "thick": 4.5,
+          "backRoom": "hall",
+          "openings": [
+            {
+              "id": "living-opening",
+              "name": "living-opening",
+              "kind": "open",
+              "off": 96,
+              "w": 78,
+              "h": 84,
+              "sill": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": "main",
+      "y": 0,
+      "h": 102,
+      "id": "hall",
+      "name": "Hall",
+      "x": 232.5,
+      "z": 0,
+      "w": 66,
+      "d": 186,
+      "floor": "wood",
+      "view": [
+        36,
+        40,
+        180
+      ],
+      "walls": [
+        {
+          "side": "N",
+          "street": true,
+          "openings": [
+            {
+              "id": "front-door",
+              "name": "Front door",
+              "kind": "door",
+              "off": 8,
+              "w": 36,
+              "h": 80,
+              "sill": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": "main",
+      "y": 0,
+      "h": 102,
+      "id": "dining",
+      "name": "Dining area",
+      "x": 0,
+      "z": 186,
+      "w": 132,
+      "d": 150,
+      "floor": "wood",
+      "view": [
+        112,
+        20,
+        215
+      ],
+      "walls": [
+        {
+          "side": "W",
+          "siding": true,
+          "openings": [
+            {
+              "id": "dining-side",
+              "name": "Window",
+              "kind": "window",
+              "off": 36,
+              "w": 66,
+              "h": 48,
+              "sill": 32
+            }
+          ]
+        },
+        {
+          "side": "S",
+          "siding": true,
+          "openings": [
+            {
+              "id": "deck-slider",
+              "name": "Deck slider",
+              "kind": "slider",
+              "off": 30,
+              "w": 72,
+              "h": 80,
+              "sill": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": "main",
+      "y": 0,
+      "h": 102,
+      "id": "kitchen",
+      "name": "Kitchen",
+      "x": 132,
+      "z": 186,
+      "w": 166.5,
+      "d": 150,
+      "floor": "tile",
+      "view": [
+        30,
+        12,
+        140
+      ],
+      "walls": [
+        {
+          "side": "S",
+          "siding": true,
+          "openings": [
+            {
+              "id": "sink-window",
+              "name": "Window",
+              "kind": "window",
+              "off": 34,
+              "w": 42,
+              "h": 36,
+              "sill": 44
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": "main",
+      "y": 0,
+      "h": 102,
+      "id": "bedroom",
+      "name": "Bedroom",
+      "x": 303,
+      "z": 0,
+      "w": 177,
+      "d": 121.5,
+      "floor": "carpet",
+      "view": [
+        40,
+        72,
+        60
+      ],
+      "walls": [
+        {
+          "side": "N",
+          "street": true,
+          "openings": [
+            {
+              "id": "bedroom-front",
+              "name": "Window",
+              "kind": "window",
+              "off": 58,
+              "w": 66,
+              "h": 50,
+              "sill": 34,
+              "shade": 0.3
+            }
+          ]
+        },
+        {
+          "side": "E",
+          "siding": true,
+          "openings": []
+        },
+        {
+          "side": "W",
+          "thick": 4.5,
+          "backRoom": "hall",
+          "openings": [
+            {
+              "id": "bedroom-door",
+              "name": "Bedroom door",
+              "kind": "door",
+              "off": 82,
+              "w": 30,
+              "h": 80,
+              "sill": 0
+            }
+          ]
+        },
+        {
+          "side": "S",
+          "thick": 4.5,
+          "backRoom": "bath",
+          "openings": []
+        }
+      ]
+    },
+    {
+      "level": "main",
+      "y": 0,
+      "h": 102,
+      "id": "bath",
+      "name": "Bathroom",
+      "x": 303,
+      "z": 126,
+      "w": 177,
+      "d": 60.5,
+      "floor": "plankTile",
+      "paint": "mist",
+      "ceiling": "plaster",
+      "view": [
+        28,
+        24,
+        110
+      ],
+      "walls": [
+        {
+          "side": "E",
+          "siding": true,
+          "openings": []
+        },
+        {
+          "side": "W",
+          "thick": 4.5,
+          "backRoom": "hall",
+          "openings": [
+            {
+              "id": "bath-door",
+              "name": "Bathroom door",
+              "kind": "door",
+              "off": 12,
+              "w": 30,
+              "h": 80,
+              "sill": 0
+            }
+          ]
+        },
+        {
+          "side": "S",
+          "thick": 4.5,
+          "backRoom": "study",
+          "openings": []
+        }
+      ]
+    },
+    {
+      "level": "main",
+      "y": 0,
+      "h": 102,
+      "id": "study",
+      "name": "Study",
+      "x": 303,
+      "z": 191,
+      "w": 177,
+      "d": 145,
+      "floor": "carpet",
+      "view": [
+        34,
+        60,
+        130
+      ],
+      "walls": [
+        {
+          "side": "E",
+          "siding": true,
+          "openings": [
+            {
+              "id": "study-side",
+              "name": "Window",
+              "kind": "window",
+              "off": 48,
+              "w": 54,
+              "h": 48,
+              "sill": 34
+            }
+          ]
+        },
+        {
+          "side": "S",
+          "siding": true,
+          "openings": [
+            {
+              "id": "study-back",
+              "name": "Window",
+              "kind": "window",
+              "off": 64,
+              "w": 66,
+              "h": 48,
+              "sill": 34
+            }
+          ]
+        },
+        {
+          "side": "W",
+          "thick": 4.5,
+          "backRoom": "kitchen",
+          "openings": [
+            {
+              "id": "study-door",
+              "name": "Study door",
+              "kind": "door",
+              "off": 8,
+              "w": 30,
+              "h": 80,
+              "sill": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deck",
+      "name": "Deck",
+      "level": "yard",
+      "floor": "deck",
+      "x": 0,
+      "z": 336,
+      "w": 192,
+      "d": 132,
+      "y": -1,
+      "h": 96,
+      "chamfers": [
+        {
+          "corner": "SE",
+          "w": 26,
+          "d": 26
+        }
+      ],
+      "view": [
+        96,
+        24,
+        180
+      ]
+    },
+    {
+      "id": "patio",
+      "name": "Patio",
+      "level": "yard",
+      "floor": "pavers",
+      "x": -140,
+      "z": 336,
+      "w": 140,
+      "d": 132,
+      "y": -6,
+      "h": 96
+    },
+    {
+      "id": "garden",
+      "name": "Back garden",
+      "level": "yard",
+      "floor": "grass",
+      "x": -140,
+      "z": 336,
+      "w": 774,
+      "d": 480,
+      "y": -6,
+      "h": 96,
+      "notch": {
+        "corner": "NW",
+        "w": 332,
+        "d": 132
+      },
+      "ground": {
+        "base": {
+          "x": 0,
+          "z": 0,
+          "step": 80,
+          "cols": 11,
+          "heights": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "view": [
+        430,
+        420,
+        330
+      ],
+      "walls": [
+        {
+          "side": "S",
+          "style": "fence",
+          "h": 66,
+          "fence": {
+            "posts": [
+              [
+                0,
+                0,
+                66
+              ],
+              [
+                97,
+                0,
+                66
+              ],
+              [
+                194,
+                0,
+                66
+              ],
+              [
+                290,
+                0,
+                66
+              ],
+              [
+                387,
+                0,
+                66
+              ],
+              [
+                484,
+                0,
+                66
+              ],
+              [
+                581,
+                0,
+                66
+              ],
+              [
+                677,
+                0,
+                66
+              ],
+              [
+                774,
+                0,
+                66
+              ]
+            ],
+            "wood": "golden"
+          },
+          "openings": []
+        },
+        {
+          "side": "W",
+          "style": "fence",
+          "h": 66,
+          "from": 0,
+          "fence": {
+            "posts": [
+              [
+                0,
+                0,
+                66
+              ],
+              [
+                96,
+                0,
+                66
+              ],
+              [
+                192,
+                0,
+                66
+              ],
+              [
+                288,
+                0,
+                66
+              ],
+              [
+                384,
+                0,
+                66
+              ],
+              [
+                480,
+                0,
+                66
+              ]
+            ],
+            "wood": "golden"
+          },
+          "openings": []
+        },
+        {
+          "side": "E",
+          "style": "fence",
+          "h": 66,
+          "fence": {
+            "posts": [
+              [
+                0,
+                0,
+                66
+              ],
+              [
+                96,
+                0,
+                66
+              ],
+              [
+                192,
+                0,
+                66
+              ],
+              [
+                288,
+                0,
+                66
+              ],
+              [
+                384,
+                0,
+                66
+              ],
+              [
+                480,
+                0,
+                66
+              ]
+            ],
+            "wood": "golden"
+          },
+          "openings": []
+        }
+      ]
+    },
+    {
+      "id": "side-path",
+      "name": "Side path",
+      "level": "yard",
+      "floor": "gravel",
+      "x": -140,
+      "z": 0,
+      "w": 140,
+      "d": 336,
+      "y": -6,
+      "h": 96
+    },
+    {
+      "id": "side-lawn",
+      "name": "Side lawn",
+      "level": "yard",
+      "floor": "grass",
+      "x": 480,
+      "z": 0,
+      "w": 154,
+      "d": 336,
+      "y": -6,
+      "h": 96,
+      "ground": {
+        "base": {
+          "x": 0,
+          "z": 0,
+          "step": 80,
+          "cols": 4,
+          "heights": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "driveway",
+      "name": "Driveway",
+      "level": "front",
+      "floor": "concrete",
+      "x": -140,
+      "z": -300,
+      "w": 140,
+      "d": 300,
+      "y": -6,
+      "h": 96,
+      "view": [
+        118,
+        40,
+        140
+      ]
+    },
+    {
+      "id": "front-lawn",
+      "name": "Front lawn",
+      "level": "front",
+      "floor": "grass",
+      "x": 0,
+      "z": -300,
+      "w": 634,
+      "d": 300,
+      "y": -6,
+      "h": 96,
+      "ground": {
+        "base": {
+          "x": 0,
+          "z": 0,
+          "step": 80,
+          "cols": 9,
+          "heights": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "view": [
+        270,
+        40,
+        180
+      ]
+    }
+  ],
+  "stairs": [],
+  "layouts": [
+    {
+      "id": "original",
+      "name": "As it is",
+      "items": [
+        {
+          "id": "living-1",
+          "name": "Wool rug",
+          "kind": "rug",
+          "room": "living",
+          "x": 92,
+          "z": 93,
+          "w": 96,
+          "d": 120,
+          "h": 0.25,
+          "finish": "greige"
+        },
+        {
+          "id": "living-2",
+          "name": "Three-seat sofa",
+          "kind": "sofa",
+          "room": "living",
+          "x": 150,
+          "z": 93,
+          "w": 86,
+          "d": 37,
+          "h": 33,
+          "r": 90,
+          "finish": "slate",
+          "inventoryId": "sofa"
+        },
+        {
+          "id": "living-3",
+          "name": "Coffee table",
+          "kind": "round",
+          "room": "living",
+          "x": 92,
+          "z": 93,
+          "w": 36,
+          "d": 36,
+          "h": 17,
+          "finish": "walnut"
+        },
+        {
+          "id": "living-4",
+          "name": "Reading chair",
+          "kind": "chair",
+          "room": "living",
+          "x": 78,
+          "z": 160,
+          "w": 31,
+          "d": 34,
+          "h": 33,
+          "r": 170,
+          "finish": "sage"
+        },
+        {
+          "id": "living-5",
+          "name": "Media console",
+          "kind": "mediaConsole",
+          "room": "living",
+          "x": 11,
+          "z": 93,
+          "w": 60,
+          "d": 19,
+          "h": 23.375,
+          "r": 270,
+          "finish": "walnut"
+        },
+        {
+          "id": "living-6",
+          "name": "Television",
+          "kind": "tv",
+          "room": "living",
+          "x": 6,
+          "z": 93,
+          "w": 57,
+          "d": 3,
+          "h": 33,
+          "r": 270,
+          "y": 25,
+          "finish": "black",
+          "inventoryId": "tv"
+        },
+        {
+          "id": "living-7",
+          "name": "Speaker · left",
+          "kind": "floorstander",
+          "room": "living",
+          "x": 10,
+          "z": 44,
+          "w": 11.5625,
+          "d": 14.625,
+          "h": 40.75,
+          "r": 278,
+          "finish": "walnut",
+          "inventoryId": "speakers"
+        },
+        {
+          "id": "living-8",
+          "name": "Speaker · right",
+          "kind": "floorstander",
+          "room": "living",
+          "x": 10,
+          "z": 142,
+          "w": 11.5625,
+          "d": 14.625,
+          "h": 40.75,
+          "r": 262,
+          "finish": "walnut",
+          "inventoryId": "speakers"
+        },
+        {
+          "id": "living-9",
+          "name": "Bookcase",
+          "kind": "shelf",
+          "room": "living",
+          "x": 24,
+          "z": 8,
+          "w": 36,
+          "d": 14,
+          "h": 72,
+          "finish": "walnut"
+        },
+        {
+          "id": "living-10",
+          "name": "Floor lamp",
+          "kind": "torchiere",
+          "room": "living",
+          "x": 210,
+          "z": 18,
+          "w": 15,
+          "d": 15,
+          "h": 70,
+          "finish": "steel"
+        },
+        {
+          "id": "living-11",
+          "name": "Fiddle-leaf fig",
+          "kind": "plant",
+          "room": "living",
+          "x": 184,
+          "z": 20,
+          "w": 22,
+          "d": 22,
+          "h": 60,
+          "finish": "ivory"
+        },
+        {
+          "id": "living-12",
+          "name": "Framed print",
+          "kind": "wallArt",
+          "room": "living",
+          "x": 227,
+          "z": 46,
+          "w": 34,
+          "d": 1.5,
+          "h": 26,
+          "r": 90,
+          "y": 50,
+          "finish": "black"
+        },
+        {
+          "id": "living-13",
+          "name": "Ceiling light",
+          "kind": "dome",
+          "room": "living",
+          "x": 114,
+          "z": 93,
+          "w": 14,
+          "d": 14,
+          "h": 4.5,
+          "y": 97.5,
+          "finish": "ivory"
+        },
+        {
+          "id": "hall-14",
+          "name": "Doormat",
+          "kind": "doormat",
+          "room": "hall",
+          "x": 26,
+          "z": 16,
+          "w": 30,
+          "d": 18,
+          "h": 0.375,
+          "finish": "charcoal"
+        },
+        {
+          "id": "hall-15",
+          "name": "Hall table",
+          "kind": "console",
+          "room": "hall",
+          "x": 7,
+          "z": 60,
+          "w": 40,
+          "d": 12,
+          "h": 32,
+          "r": 270,
+          "finish": "oak"
+        },
+        {
+          "id": "hall-16",
+          "name": "Hall light",
+          "kind": "dome",
+          "room": "hall",
+          "x": 33,
+          "z": 100,
+          "w": 12,
+          "d": 12,
+          "h": 4.5,
+          "y": 97.5,
+          "finish": "ivory"
+        },
+        {
+          "id": "hall-17",
+          "name": "Smoke alarm",
+          "kind": "nestAlarm",
+          "room": "hall",
+          "x": 33,
+          "z": 140,
+          "w": 5.3125,
+          "d": 5.3125,
+          "h": 1.5,
+          "y": 100.5,
+          "finish": "ivory"
+        },
+        {
+          "id": "dining-18",
+          "name": "Flatweave rug",
+          "kind": "rug",
+          "room": "dining",
+          "x": 64,
+          "z": 64,
+          "w": 104,
+          "d": 84,
+          "h": 0.25,
+          "finish": "navy"
+        },
+        {
+          "id": "dining-19",
+          "name": "Dining table",
+          "kind": "table",
+          "room": "dining",
+          "x": 64,
+          "z": 64,
+          "w": 72,
+          "d": 38,
+          "h": 30,
+          "finish": "oak",
+          "inventoryId": "table"
+        },
+        {
+          "id": "dining-20",
+          "name": "Dining chair",
+          "kind": "seat",
+          "room": "dining",
+          "x": 45,
+          "z": 34,
+          "w": 19,
+          "d": 21,
+          "h": 33,
+          "finish": "oat"
+        },
+        {
+          "id": "dining-21",
+          "name": "Dining chair",
+          "kind": "seat",
+          "room": "dining",
+          "x": 45,
+          "z": 94,
+          "w": 19,
+          "d": 21,
+          "h": 33,
+          "r": 180,
+          "finish": "oat"
+        },
+        {
+          "id": "dining-22",
+          "name": "Dining chair",
+          "kind": "seat",
+          "room": "dining",
+          "x": 83,
+          "z": 34,
+          "w": 19,
+          "d": 21,
+          "h": 33,
+          "finish": "oat"
+        },
+        {
+          "id": "dining-23",
+          "name": "Dining chair",
+          "kind": "seat",
+          "room": "dining",
+          "x": 83,
+          "z": 94,
+          "w": 19,
+          "d": 21,
+          "h": 33,
+          "r": 180,
+          "finish": "oat"
+        },
+        {
+          "id": "dining-24",
+          "name": "Chandelier",
+          "kind": "chandelier",
+          "room": "dining",
+          "x": 64,
+          "z": 64,
+          "w": 30,
+          "d": 30,
+          "h": 18,
+          "y": 62
+        },
+        {
+          "id": "dining-25",
+          "name": "Snake plant",
+          "kind": "plant",
+          "room": "dining",
+          "x": 14,
+          "z": 132,
+          "w": 15,
+          "d": 15,
+          "h": 38,
+          "finish": "rust"
+        },
+        {
+          "id": "kitchen-26",
+          "name": "Drawers",
+          "kind": "low",
+          "room": "kitchen",
+          "x": 12,
+          "z": 137.5,
+          "w": 24,
+          "d": 25,
+          "h": 34.5,
+          "r": 180,
+          "finish": "ivory",
+          "fronts": [
+            "24:drawers4"
+          ]
+        },
+        {
+          "id": "kitchen-27",
+          "name": "Butcher block",
+          "kind": "worktop",
+          "room": "kitchen",
+          "x": 12,
+          "z": 137.5,
+          "w": 24,
+          "d": 25,
+          "h": 1.5,
+          "r": 180,
+          "y": 34.5,
+          "finish": "maple"
+        },
+        {
+          "id": "kitchen-28",
+          "name": "Sink and dishwasher",
+          "kind": "sink",
+          "room": "kitchen",
+          "x": 55,
+          "z": 137.5,
+          "w": 62,
+          "d": 25,
+          "h": 36,
+          "r": 180,
+          "finish": "ivory",
+          "fronts": [
+            "2:filler",
+            "36:sinkDoors",
+            "24:dishwasher"
+          ]
+        },
+        {
+          "id": "kitchen-29",
+          "name": "Pull-out",
+          "kind": "low",
+          "room": "kitchen",
+          "x": 92,
+          "z": 137.5,
+          "w": 12,
+          "d": 25,
+          "h": 34.5,
+          "r": 180,
+          "finish": "ivory",
+          "fronts": [
+            "12:pullout"
+          ]
+        },
+        {
+          "id": "kitchen-30",
+          "name": "Butcher block",
+          "kind": "worktop",
+          "room": "kitchen",
+          "x": 92,
+          "z": 137.5,
+          "w": 12,
+          "d": 25,
+          "h": 1.5,
+          "r": 180,
+          "y": 34.5,
+          "finish": "maple"
+        },
+        {
+          "id": "kitchen-31",
+          "name": "Range",
+          "kind": "oven",
+          "room": "kitchen",
+          "x": 113.5,
+          "z": 137.5,
+          "w": 30,
+          "d": 25,
+          "h": 36,
+          "r": 180,
+          "finish": "steel",
+          "inventoryId": "range"
+        },
+        {
+          "id": "kitchen-32",
+          "name": "Refrigerator",
+          "kind": "fridge",
+          "room": "kitchen",
+          "x": 147.5,
+          "z": 132,
+          "w": 36,
+          "d": 34,
+          "h": 70,
+          "r": 180,
+          "finish": "charcoal",
+          "inventoryId": "fridge"
+        },
+        {
+          "id": "kitchen-33",
+          "name": "Upper cabinets",
+          "kind": "wallCabinet",
+          "room": "kitchen",
+          "x": 16,
+          "z": 143.5,
+          "w": 32,
+          "d": 13,
+          "h": 34,
+          "r": 180,
+          "finish": "ivory",
+          "y": 54,
+          "fronts": [
+            "16:doorR",
+            "16:doorL"
+          ]
+        },
+        {
+          "id": "kitchen-34",
+          "name": "Upper cabinets",
+          "kind": "wallCabinet",
+          "room": "kitchen",
+          "x": 103.5,
+          "z": 143.5,
+          "w": 50,
+          "d": 13,
+          "h": 34,
+          "r": 180,
+          "finish": "ivory",
+          "y": 54,
+          "fronts": [
+            "25:doorR",
+            "25:doorL"
+          ]
+        },
+        {
+          "id": "kitchen-35",
+          "name": "Over the fridge",
+          "kind": "wallCabinet",
+          "room": "kitchen",
+          "x": 147.5,
+          "z": 137.5,
+          "w": 36,
+          "d": 25,
+          "h": 16,
+          "r": 180,
+          "finish": "ivory",
+          "y": 72,
+          "fronts": [
+            "18:doorR",
+            "18:doorL"
+          ]
+        },
+        {
+          "id": "kitchen-36",
+          "name": "Island",
+          "kind": "island",
+          "room": "kitchen",
+          "x": 78,
+          "z": 60,
+          "w": 66,
+          "d": 36,
+          "h": 36,
+          "finish": "navy",
+          "fronts": [
+            "18:drawers4",
+            "30:falseDoors",
+            "18:pullout"
+          ]
+        },
+        {
+          "id": "kitchen-37",
+          "name": "Counter stool",
+          "kind": "stool",
+          "room": "kitchen",
+          "x": 62,
+          "z": 32,
+          "w": 17,
+          "d": 18,
+          "h": 34,
+          "finish": "charcoal"
+        },
+        {
+          "id": "kitchen-38",
+          "name": "Counter stool",
+          "kind": "stool",
+          "room": "kitchen",
+          "x": 94,
+          "z": 32,
+          "w": 17,
+          "d": 18,
+          "h": 34,
+          "finish": "charcoal"
+        },
+        {
+          "id": "kitchen-39",
+          "name": "Wine rack",
+          "kind": "wineRack",
+          "room": "kitchen",
+          "x": 99,
+          "z": 62,
+          "w": 13.1875,
+          "d": 12.625,
+          "h": 16.5,
+          "r": 200,
+          "y": 36,
+          "finish": "black"
+        },
+        {
+          "id": "kitchen-40",
+          "name": "Toaster oven",
+          "kind": "toaster",
+          "room": "kitchen",
+          "x": 14,
+          "z": 139,
+          "w": 17,
+          "d": 13,
+          "h": 10,
+          "r": 180,
+          "y": 36,
+          "finish": "steel"
+        },
+        {
+          "id": "kitchen-41",
+          "name": "Kitchen light",
+          "kind": "dome",
+          "room": "kitchen",
+          "x": 80,
+          "z": 70,
+          "w": 14,
+          "d": 14,
+          "h": 4.5,
+          "y": 97.5,
+          "finish": "ivory"
+        },
+        {
+          "id": "bedroom-42",
+          "name": "Bedroom rug",
+          "kind": "rug",
+          "room": "bedroom",
+          "x": 96,
+          "z": 66,
+          "w": 108,
+          "d": 84,
+          "h": 0.25,
+          "finish": "powder"
+        },
+        {
+          "id": "bedroom-43",
+          "name": "Bed frame",
+          "kind": "platform",
+          "room": "bedroom",
+          "x": 96,
+          "z": 75,
+          "w": 64,
+          "d": 84,
+          "h": 13,
+          "r": 180,
+          "finish": "walnut"
+        },
+        {
+          "id": "bedroom-44",
+          "name": "Queen mattress",
+          "kind": "mattress",
+          "room": "bedroom",
+          "x": 96,
+          "z": 75,
+          "w": 60,
+          "d": 80,
+          "h": 11,
+          "r": 180,
+          "y": 13,
+          "finish": "ivory"
+        },
+        {
+          "id": "bedroom-45",
+          "name": "Headboard",
+          "kind": "headboard",
+          "room": "bedroom",
+          "x": 96,
+          "z": 119.25,
+          "w": 64,
+          "d": 4,
+          "h": 50,
+          "r": 180,
+          "finish": "greige"
+        },
+        {
+          "id": "bedroom-46",
+          "name": "Nightstand",
+          "kind": "nightstand",
+          "room": "bedroom",
+          "x": 50,
+          "z": 110.5,
+          "w": 22,
+          "d": 20,
+          "h": 25,
+          "r": 180,
+          "finish": "walnut"
+        },
+        {
+          "id": "bedroom-47",
+          "name": "Nightstand",
+          "kind": "nightstand",
+          "room": "bedroom",
+          "x": 142,
+          "z": 110.5,
+          "w": 22,
+          "d": 20,
+          "h": 25,
+          "r": 180,
+          "finish": "walnut"
+        },
+        {
+          "id": "bedroom-48",
+          "name": "Dresser",
+          "kind": "dresser",
+          "room": "bedroom",
+          "x": 166.5,
+          "z": 44,
+          "w": 60,
+          "d": 20,
+          "h": 73,
+          "r": 90,
+          "finish": "walnut"
+        },
+        {
+          "id": "bedroom-49",
+          "name": "Wardrobe",
+          "kind": "wardrobe",
+          "room": "bedroom",
+          "x": 26,
+          "z": 12.5,
+          "w": 44,
+          "d": 24,
+          "h": 78,
+          "finish": "ivory"
+        },
+        {
+          "id": "bedroom-50",
+          "name": "Bedroom light",
+          "kind": "dome",
+          "room": "bedroom",
+          "x": 88,
+          "z": 60,
+          "w": 14,
+          "d": 14,
+          "h": 4.5,
+          "y": 97.5,
+          "finish": "ivory"
+        },
+        {
+          "id": "bath-51",
+          "name": "Vanity and mirror",
+          "kind": "vanity",
+          "room": "bath",
+          "x": 66,
+          "z": 49.25,
+          "w": 42,
+          "d": 22,
+          "h": 84,
+          "r": 180,
+          "finish": "greige"
+        },
+        {
+          "id": "bath-52",
+          "name": "Toilet",
+          "kind": "toilet",
+          "room": "bath",
+          "x": 110,
+          "z": 45.75,
+          "w": 18,
+          "d": 29,
+          "h": 28,
+          "r": 180,
+          "finish": "ivory"
+        },
+        {
+          "id": "bath-53",
+          "name": "Tub and shower",
+          "kind": "shower",
+          "room": "bath",
+          "x": 161,
+          "z": 30.25,
+          "w": 60,
+          "d": 31,
+          "h": 92,
+          "r": 90,
+          "finish": "ivory"
+        },
+        {
+          "id": "bath-54",
+          "name": "Towel bar",
+          "kind": "towelBar",
+          "room": "bath",
+          "x": 70,
+          "z": 1.875,
+          "w": 26,
+          "d": 3.5,
+          "h": 29,
+          "y": 22,
+          "finish": "slate"
+        },
+        {
+          "id": "bath-55",
+          "name": "Bath mat",
+          "kind": "rug",
+          "room": "bath",
+          "x": 122,
+          "z": 18,
+          "w": 30,
+          "d": 20,
+          "h": 0.5,
+          "finish": "teal"
+        },
+        {
+          "id": "bath-56",
+          "name": "Bathroom light",
+          "kind": "dome",
+          "room": "bath",
+          "x": 80,
+          "z": 28,
+          "w": 12,
+          "d": 12,
+          "h": 4.5,
+          "y": 97.5,
+          "finish": "ivory"
+        },
+        {
+          "id": "study-57",
+          "name": "Study rug",
+          "kind": "rug",
+          "room": "study",
+          "x": 96,
+          "z": 78,
+          "w": 96,
+          "d": 72,
+          "h": 0.25,
+          "finish": "stone"
+        },
+        {
+          "id": "study-58",
+          "name": "Desk",
+          "kind": "drawerDesk",
+          "room": "study",
+          "x": 97,
+          "z": 128,
+          "w": 66,
+          "d": 28,
+          "h": 30,
+          "r": 180,
+          "finish": "walnut"
+        },
+        {
+          "id": "study-59",
+          "name": "Monitor · left",
+          "kind": "monitor",
+          "room": "study",
+          "x": 84,
+          "z": 132,
+          "w": 22.1875,
+          "d": 8.3125,
+          "h": 19.1875,
+          "r": 188,
+          "y": 30,
+          "finish": "black",
+          "inventoryId": "monitors"
+        },
+        {
+          "id": "study-60",
+          "name": "Monitor · right",
+          "kind": "monitor",
+          "room": "study",
+          "x": 110,
+          "z": 132,
+          "w": 22.1875,
+          "d": 8.3125,
+          "h": 19.1875,
+          "r": 172,
+          "y": 30,
+          "finish": "black",
+          "inventoryId": "monitors"
+        },
+        {
+          "id": "study-61",
+          "name": "Desk chair",
+          "kind": "officeChair",
+          "room": "study",
+          "x": 97,
+          "z": 98,
+          "w": 25,
+          "d": 26,
+          "h": 42,
+          "finish": "black"
+        },
+        {
+          "id": "study-62",
+          "name": "Bookcase",
+          "kind": "shelf",
+          "room": "study",
+          "x": 80,
+          "z": 8,
+          "w": 40,
+          "d": 15,
+          "h": 72,
+          "finish": "oak"
+        },
+        {
+          "id": "study-63",
+          "name": "Bookcase",
+          "kind": "shelf",
+          "room": "study",
+          "x": 121,
+          "z": 8,
+          "w": 40,
+          "d": 15,
+          "h": 72,
+          "finish": "oak"
+        },
+        {
+          "id": "study-64",
+          "name": "Acoustic guitar",
+          "kind": "acoustic",
+          "room": "study",
+          "x": 160,
+          "z": 26,
+          "w": 17,
+          "d": 16,
+          "h": 45,
+          "r": 50,
+          "finish": "spruce",
+          "inventoryId": "guitar"
+        },
+        {
+          "id": "study-65",
+          "name": "Digital piano",
+          "kind": "keyboard",
+          "room": "study",
+          "x": 12,
+          "z": 92,
+          "w": 50,
+          "d": 16,
+          "h": 34,
+          "r": 270,
+          "finish": "black",
+          "inventoryId": "piano"
+        },
+        {
+          "id": "study-66",
+          "name": "Rubber plant",
+          "kind": "plant",
+          "room": "study",
+          "x": 160,
+          "z": 126,
+          "w": 18,
+          "d": 18,
+          "h": 46,
+          "finish": "ivory"
+        },
+        {
+          "id": "study-67",
+          "name": "Study light",
+          "kind": "dome",
+          "room": "study",
+          "x": 88,
+          "z": 72,
+          "w": 14,
+          "d": 14,
+          "h": 4.5,
+          "y": 97.5,
+          "finish": "ivory"
+        },
+        {
+          "id": "deck-68",
+          "name": "Outdoor table",
+          "kind": "table",
+          "room": "deck",
+          "x": 70,
+          "z": 76,
+          "w": 64,
+          "d": 36,
+          "h": 29,
+          "finish": "teak"
+        },
+        {
+          "id": "deck-69",
+          "name": "Outdoor chair",
+          "kind": "seat",
+          "room": "deck",
+          "x": 54,
+          "z": 47,
+          "w": 20,
+          "d": 21,
+          "h": 34,
+          "finish": "teak"
+        },
+        {
+          "id": "deck-70",
+          "name": "Outdoor chair",
+          "kind": "seat",
+          "room": "deck",
+          "x": 54,
+          "z": 105,
+          "w": 20,
+          "d": 21,
+          "h": 34,
+          "r": 180,
+          "finish": "teak"
+        },
+        {
+          "id": "deck-71",
+          "name": "Outdoor chair",
+          "kind": "seat",
+          "room": "deck",
+          "x": 86,
+          "z": 47,
+          "w": 20,
+          "d": 21,
+          "h": 34,
+          "finish": "teak"
+        },
+        {
+          "id": "deck-72",
+          "name": "Outdoor chair",
+          "kind": "seat",
+          "room": "deck",
+          "x": 86,
+          "z": 105,
+          "w": 20,
+          "d": 21,
+          "h": 34,
+          "r": 180,
+          "finish": "teak"
+        },
+        {
+          "id": "patio-73",
+          "name": "Gas grill",
+          "kind": "spirit",
+          "room": "patio",
+          "x": 66,
+          "z": 17,
+          "w": 52,
+          "d": 27,
+          "h": 44.5,
+          "finish": "black",
+          "inventoryId": "grill"
+        },
+        {
+          "id": "patio-74",
+          "name": "Garden chair",
+          "kind": "adirondack",
+          "room": "patio",
+          "x": 34,
+          "z": 104,
+          "w": 30,
+          "d": 36,
+          "h": 39,
+          "r": 330,
+          "finish": "teal"
+        },
+        {
+          "id": "patio-75",
+          "name": "Garden chair",
+          "kind": "adirondack",
+          "room": "patio",
+          "x": 104,
+          "z": 104,
+          "w": 30,
+          "d": 36,
+          "h": 39,
+          "r": 30,
+          "finish": "teal"
+        },
+        {
+          "id": "garden-76",
+          "name": "Maple",
+          "kind": "tree",
+          "room": "garden",
+          "x": 620,
+          "z": 330,
+          "w": 16,
+          "d": 16,
+          "h": 330,
+          "species": "maple",
+          "canopy": 230,
+          "finish": "natural"
+        },
+        {
+          "id": "garden-77",
+          "name": "Cedar",
+          "kind": "tree",
+          "room": "garden",
+          "x": 90,
+          "z": 420,
+          "w": 16,
+          "d": 16,
+          "h": 420,
+          "species": "redCedar",
+          "canopy": 170,
+          "finish": "natural"
+        },
+        {
+          "id": "garden-78",
+          "name": "Fir",
+          "kind": "tree",
+          "room": "garden",
+          "x": 700,
+          "z": 120,
+          "w": 16,
+          "d": 16,
+          "h": 300,
+          "species": "conifer",
+          "canopy": 130,
+          "finish": "natural"
+        },
+        {
+          "id": "front-lawn-79",
+          "name": "Weeping cherry",
+          "kind": "tree",
+          "room": "front-lawn",
+          "x": 480,
+          "z": 130,
+          "w": 16,
+          "d": 16,
+          "h": 150,
+          "species": "weepingCherry",
+          "canopy": 150,
+          "finish": "natural"
+        },
+        {
+          "id": "garden-80",
+          "name": "Fire pit",
+          "kind": "gasFire",
+          "room": "garden",
+          "x": 420,
+          "z": 210,
+          "w": 46,
+          "d": 46,
+          "h": 16,
+          "finish": "charcoal",
+          "inventoryId": "firepit"
+        },
+        {
+          "id": "garden-81",
+          "name": "Garden chair",
+          "kind": "adirondack",
+          "room": "garden",
+          "x": 356,
+          "z": 232,
+          "w": 30,
+          "d": 36,
+          "h": 39,
+          "r": 285,
+          "finish": "ivory"
+        },
+        {
+          "id": "garden-82",
+          "name": "Garden chair",
+          "kind": "adirondack",
+          "room": "garden",
+          "x": 484,
+          "z": 232,
+          "w": 30,
+          "d": 36,
+          "h": 39,
+          "r": 75,
+          "finish": "ivory"
+        },
+        {
+          "id": "garden-83",
+          "name": "Shrub",
+          "kind": "shrub",
+          "room": "garden",
+          "x": 250,
+          "z": 448,
+          "w": 44,
+          "d": 42,
+          "h": 36,
+          "finish": "pine"
+        },
+        {
+          "id": "garden-84",
+          "name": "Shrub",
+          "kind": "shrub",
+          "room": "garden",
+          "x": 330,
+          "z": 448,
+          "w": 42,
+          "d": 42,
+          "h": 39,
+          "finish": "pine"
+        },
+        {
+          "id": "garden-85",
+          "name": "Shrub",
+          "kind": "shrub",
+          "room": "garden",
+          "x": 410,
+          "z": 448,
+          "w": 40,
+          "d": 42,
+          "h": 42,
+          "finish": "pine"
+        },
+        {
+          "id": "garden-86",
+          "name": "Shrub",
+          "kind": "shrub",
+          "room": "garden",
+          "x": 490,
+          "z": 448,
+          "w": 38,
+          "d": 42,
+          "h": 45,
+          "finish": "pine"
+        },
+        {
+          "id": "front-lawn-87",
+          "name": "Shrub",
+          "kind": "shrub",
+          "room": "front-lawn",
+          "x": 34,
+          "z": 274,
+          "w": 38,
+          "d": 36,
+          "h": 30,
+          "finish": "pine"
+        },
+        {
+          "id": "front-lawn-88",
+          "name": "Shrub",
+          "kind": "shrub",
+          "room": "front-lawn",
+          "x": 92,
+          "z": 274,
+          "w": 38,
+          "d": 36,
+          "h": 30,
+          "finish": "pine"
+        },
+        {
+          "id": "front-lawn-89",
+          "name": "Shrub",
+          "kind": "shrub",
+          "room": "front-lawn",
+          "x": 330,
+          "z": 274,
+          "w": 38,
+          "d": 36,
+          "h": 30,
+          "finish": "pine"
+        },
+        {
+          "id": "front-lawn-90",
+          "name": "Path stone",
+          "kind": "flagstone",
+          "room": "front-lawn",
+          "x": 258,
+          "z": 278,
+          "w": 36,
+          "d": 26,
+          "h": 1.5,
+          "r": 0,
+          "finish": "stone"
+        },
+        {
+          "id": "front-lawn-91",
+          "name": "Path stone",
+          "kind": "flagstone",
+          "room": "front-lawn",
+          "x": 264,
+          "z": 244,
+          "w": 36,
+          "d": 26,
+          "h": 1.5,
+          "r": 47,
+          "finish": "stone"
+        },
+        {
+          "id": "front-lawn-92",
+          "name": "Path stone",
+          "kind": "flagstone",
+          "room": "front-lawn",
+          "x": 258,
+          "z": 210,
+          "w": 36,
+          "d": 26,
+          "h": 1.5,
+          "r": 94,
+          "finish": "stone"
+        },
+        {
+          "id": "front-lawn-93",
+          "name": "Path stone",
+          "kind": "flagstone",
+          "room": "front-lawn",
+          "x": 264,
+          "z": 176,
+          "w": 36,
+          "d": 26,
+          "h": 1.5,
+          "r": 141,
+          "finish": "stone"
+        },
+        {
+          "id": "front-lawn-94",
+          "name": "Path stone",
+          "kind": "flagstone",
+          "room": "front-lawn",
+          "x": 258,
+          "z": 142,
+          "w": 36,
+          "d": 26,
+          "h": 1.5,
+          "r": 188,
+          "finish": "stone"
+        },
+        {
+          "id": "front-lawn-95",
+          "name": "Path stone",
+          "kind": "flagstone",
+          "room": "front-lawn",
+          "x": 264,
+          "z": 108,
+          "w": 36,
+          "d": 26,
+          "h": 1.5,
+          "r": 235,
+          "finish": "stone"
+        },
+        {
+          "id": "front-lawn-96",
+          "name": "Path stone",
+          "kind": "flagstone",
+          "room": "front-lawn",
+          "x": 258,
+          "z": 74,
+          "w": 36,
+          "d": 26,
+          "h": 1.5,
+          "r": 282,
+          "finish": "stone"
+        },
+        {
+          "id": "front-lawn-97",
+          "name": "Path stone",
+          "kind": "flagstone",
+          "room": "front-lawn",
+          "x": 264,
+          "z": 40,
+          "w": 36,
+          "d": 26,
+          "h": 1.5,
+          "r": 329,
+          "finish": "stone"
+        },
+        {
+          "id": "driveway-98",
+          "name": "Family car",
+          "kind": "sedan",
+          "room": "driveway",
+          "x": 70,
+          "z": 190,
+          "w": 72.375,
+          "d": 192.6875,
+          "h": 56.875,
+          "r": 180,
+          "finish": "steel"
+        }
+      ]
+    }
+  ],
+  "inventory": [
+    {
+      "id": "tv",
+      "name": "Television · 65 in",
+      "room": "living",
+      "model": "Example OLED 65",
+      "qty": 1,
+      "serial": "SAMPLE-TV-001",
+      "paidCents": 149900,
+      "currency": "USD",
+      "purchased": "2024-11-29",
+      "purchasedFrom": "Example Store",
+      "orderNumber": "EX-2499"
+    },
+    {
+      "id": "speakers",
+      "name": "Floorstanding speakers",
+      "room": "living",
+      "model": "Example Tower 40",
+      "qty": 2,
+      "serial": "SAMPLE-SPEAKERS-001",
+      "paidCents": 118000,
+      "currency": "USD",
+      "purchased": "2023-05-14",
+      "purchasedFrom": "Example Store",
+      "orderNumber": "EX-2180"
+    },
+    {
+      "id": "sofa",
+      "name": "Three-seat sofa",
+      "room": "living",
+      "model": "Example Harbor",
+      "qty": 1,
+      "serial": "SAMPLE-SOFA-001",
+      "paidCents": 165000,
+      "currency": "USD",
+      "purchased": "2022-08-03",
+      "purchasedFrom": "Example Store",
+      "orderNumber": "EX-2650"
+    },
+    {
+      "id": "table",
+      "name": "Oak dining table",
+      "room": "dining",
+      "model": "Example Mill 72",
+      "qty": 1,
+      "serial": "SAMPLE-TABLE-001",
+      "paidCents": 89000,
+      "currency": "USD",
+      "purchased": "2022-08-03",
+      "purchasedFrom": "Example Store",
+      "orderNumber": "EX-1890"
+    },
+    {
+      "id": "fridge",
+      "name": "French door refrigerator",
+      "room": "kitchen",
+      "model": "Example Frost 28",
+      "qty": 1,
+      "serial": "SAMPLE-FRIDGE-001",
+      "paidCents": 219900,
+      "currency": "USD",
+      "purchased": "2021-03-20",
+      "purchasedFrom": "Example Store",
+      "orderNumber": "EX-3199"
+    },
+    {
+      "id": "range",
+      "name": "Gas range",
+      "room": "kitchen",
+      "model": "Example Flame 30",
+      "qty": 1,
+      "serial": "SAMPLE-RANGE-001",
+      "paidCents": 134900,
+      "currency": "USD",
+      "purchased": "2021-03-20",
+      "purchasedFrom": "Example Store",
+      "orderNumber": "EX-2349"
+    },
+    {
+      "id": "monitors",
+      "name": "Desktop monitors · 27 in",
+      "room": "study",
+      "model": "Example View 27",
+      "qty": 2,
+      "serial": "SAMPLE-MONITORS-001",
+      "paidCents": 64000,
+      "currency": "USD",
+      "purchased": "2025-01-11",
+      "purchasedFrom": "Example Store",
+      "orderNumber": "EX-1640"
+    },
+    {
+      "id": "guitar",
+      "name": "Acoustic guitar",
+      "room": "study",
+      "model": "Example Dreadnought",
+      "qty": 1,
+      "serial": "SAMPLE-GUITAR-001",
+      "paidCents": 72500,
+      "currency": "USD",
+      "purchased": "2019-12-24",
+      "purchasedFrom": "Example Store",
+      "orderNumber": "EX-1725"
+    },
+    {
+      "id": "piano",
+      "name": "Digital piano",
+      "room": "study",
+      "model": "Example Stage 88",
+      "qty": 1,
+      "serial": "SAMPLE-PIANO-001",
+      "paidCents": 99900,
+      "currency": "USD",
+      "purchased": "2020-06-07",
+      "purchasedFrom": "Example Store",
+      "orderNumber": "EX-1999"
+    },
+    {
+      "id": "grill",
+      "name": "Gas grill",
+      "room": "patio",
+      "model": "Example Ember 3",
+      "qty": 1,
+      "serial": "SAMPLE-GRILL-001",
+      "paidCents": 57900,
+      "currency": "USD",
+      "purchased": "2023-06-18",
+      "purchasedFrom": "Example Store",
+      "orderNumber": "EX-1579"
+    },
+    {
+      "id": "firepit",
+      "name": "Gas fire pit",
+      "room": "garden",
+      "model": "Example Hearth 46",
+      "qty": 1,
+      "serial": "SAMPLE-FIREPIT-001",
+      "paidCents": 83000,
+      "currency": "USD",
+      "purchased": "2024-04-27",
+      "purchasedFrom": "Example Store",
+      "orderNumber": "EX-1830"
+    }
+  ],
+  "checks": {
+    "living.w": {
+      "value": 228,
+      "independent": 228.25
+    },
+    "living.d": {
+      "value": 186
+    },
+    "kitchen.w": {
+      "value": 166.5
+    },
+    "study.w": {
+      "value": 177
+    }
+  }
+}

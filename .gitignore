@@ -1,0 +1,20 @@
+node_modules/
+dist/
+packed/
+.parcel-cache/
+bundle.html
+demo/
+.vercel/
+tools/light/work/
+__pycache__/
+
+# Your home, and what is in it. Only the invented sample is tracked.
+private/
+*.studio.json
+*.studio.json.previous
+!sample/Sample home.studio.json
+*.inventory.json
+Home walkthrough.html
+*.xlsx
+*.csv
+evidence/

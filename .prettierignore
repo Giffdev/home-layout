@@ -1,0 +1,11 @@
+# Written by scripts, or by npm.
+dist/
+packed/
+bundle.html
+demo/
+package-lock.json
+sample/*.json
+src/finishMaps.json
+src/roomLight.json
+src/sculpted.json
+tools/light/work/

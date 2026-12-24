@@ -1,0 +1,18 @@
+{
+  "sky": 34,
+  "lamp": 0.5,
+  "sun": 36,
+  "skySat": 0.3,
+  "lampSat": 0.36,
+  "sunSat": 0.6,
+  "skyTint": [0.99, 1.0, 1.03],
+  "lampTint": [1.0, 0.985, 0.95],
+  "target": 0.62,
+  "adapt": 0.62,
+  "maxGain": 4.5,
+  "knee": 0.85,
+  "top": 0.8,
+  "gamma": 0.86,
+  "pivot": 0.7,
+  "lift": 0.13
+}

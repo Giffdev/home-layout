@@ -1,0 +1,61 @@
+{
+  "name": "home-layout",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plan and walk through your own home in 3D, and keep an inventory of what is in it.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Giffdev/home-layout.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "check": "tsc --noEmit",
+    "test": "node --test test/*.test.mjs",
+    "build": "npm run check && vite build && parcel build dist/index.html --dist-dir packed --public-url ./ --no-source-maps && node package.mjs",
+    "start": "node server.mjs",
+    "sample": "node sample/build.mjs && node sample/page.mjs"
+  },
+  "browserslist": [
+    "last 2 Chrome versions",
+    "last 2 Edge versions"
+  ],
+  "@parcel/resolver-default": {
+    "packageExports": true
+  },
+  "dependencies": {
+    "@radix-ui/react-dialog": "^1.1.15",
+    "@radix-ui/react-slot": "^1.2.4",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "csv-parse": "^6.1.0",
+    "fflate": "^0.8.2",
+    "lucide-react": "0.562.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwind-merge": "^2.6.0",
+    "three": "0.180.0",
+    "write-excel-file": "2.3.10",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@parcel/config-default": "^2.15.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "^0.180.0",
+    "@vitejs/plugin-react": "^5.1.1",
+    "autoprefixer": "^10.4.21",
+    "html-inline": "^1.2.0",
+    "parcel": "^2.15.0",
+    "playwright-core": "^1.57.0",
+    "postcss": "^8.5.6",
+    "tailwindcss": "3.4.1",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.3"
+  }
+}
