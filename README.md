@@ -7,8 +7,8 @@
 Will that sofa fit? Home Layout is a to-scale 3D copy of your home that you can plan in, walk through, and keep an
 insurance inventory with. It runs on your own computer, and your home stays in one file on your disk.
 
-I built it for my own house. The home in this repository, and in the [live demo](https://home-layout-demo.vercel.app),
-is invented, so you can try everything without seeing where I live.
+I built it to plan my own house. This repository and the [live demo](https://home-layout-demo.vercel.app) come with a
+made-up sample home, so you can try everything right away.
 
 ![Walking through the living room of the sample home](docs/screenshots/walk-living.webp)
 
