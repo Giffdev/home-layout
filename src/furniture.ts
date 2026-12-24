@@ -980,19 +980,7 @@ export function furniture(k: Kit, i: Item, r: Room, records: string[] = [], clea
       break
     }
     case 'table':
-      legs(0.92, 2.8, f === 'teak' ? 'agedTeak' : f)
-      if (f === 'teak') {
-        for (const sign of [-1, 1]) {
-          box(sign * 0.465, 0.972, 0, 0.07, 0.056, 1, 'agedTeak', 0.19)
-          box(0, 0.972, sign * 0.443, 0.86, 0.056, 0.114, 'agedTeak', 0.19)
-          box(0, 0.892, sign * 0.405, 0.82, 0.104, 0.06, 'agedTeak', 0.16)
-          box(sign * 0.405, 0.892, 0, 0.032, 0.104, 0.804, 'agedTeak', 0.16)
-        }
-        for (let n = -4; n <= 4; n++) box(0, 0.972, 0.085 * n, 0.859, 0.056, 0.078, 'agedTeak', 0.14)
-        cyl(0, 0.998, 0, 0.033, 0.005, 'brass')
-        cyl(0, 1, 0, 0.027, 0.002, 'walnut')
-        break
-      }
+      legs(0.92, 2.8, f)
       box(0, 0.965, 0, 1, 0.07, 1, f, 0.3)
       for (const side of [-1, 1]) {
         box(side * 0.452, 0.862, 0, 0.022, 0.135, 0.86, f, 0.1)

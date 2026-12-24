@@ -196,7 +196,13 @@ function Symbol({ i }: { i: Item }) {
       )}
       {kind === 'table' &&
         (i.finish === 'teak' ? (
-          [-0.32, -0.16, 0, 0.16, 0.32].map((z) => <path key={z} d={`M${-w * 0.45} ${z * d}h${w * 0.9}`} />)
+          <>
+            <rect x={3.6 - w / 2} y={3.6 - d / 2} width={w - 7.2} height={d - 7.2} />
+            {[-0.32, -0.21, -0.1, 0.1, 0.21, 0.32].map((x) => (
+              <path key={x} d={`M${x * w} ${3.6 - d / 2}v${d - 7.2}`} />
+            ))}
+            <circle r={1.3} />
+          </>
         ) : (
           <ellipse rx={w * 0.15} ry={w * 0.15} />
         ))}

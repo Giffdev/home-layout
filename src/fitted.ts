@@ -37,6 +37,7 @@ import {
   wineRack,
 } from './homeware.ts'
 import { guitarStand, instrument, isInstrument } from './instruments.ts'
+import { patioTable, slingChair } from './patioSet.ts'
 import { realSpines } from './realSpines.ts'
 import { sculpted } from './sculpted.ts'
 import { gardenShed } from './gardenShed.ts'
@@ -292,6 +293,10 @@ export function fitted(k: Kit, g: T.Group, i: Item, r: Room, fabric: T.Material)
     case 'seat':
       if (f === 'teak') slingChair(k, g, i)
       else diningChair(k, g, i, fabric)
+      return true
+    case 'table':
+      if (f !== 'teak') return false
+      patioTable(k, g, i)
       return true
     case 'wallShelf':
       if (r.floor !== 'cork') return false
@@ -613,39 +618,6 @@ function diningChair(k: Kit, g: T.Group, { w, d, h }: Item, fabric: T.Material) 
   const cell = (tall - 3.2) / 4
   for (const n of [-1, 0, 1]) k.box(back, 0, n * cell, -0.25, w - 2.6, 1.2, 0.8, 'espresso', 0.08)
   k.box(back, 0, 0, -0.25, 2.9, tall - 1.4, 0.8, 'espresso', 0.08)
-}
-
-// Teak armchair with a woven blue seat and back stretched between the rails.
-function slingChair(k: Kit, g: T.Group, { w, d, h }: Item) {
-  for (const x of [-1, 1]) {
-    const at = x * (w / 2 - 1.2)
-    k.box(g, at, h * 0.33, d / 2 - 1.6, 1.7, h * 0.66, 1.7, 'agedTeak', 0.16)
-    k.box(g, at, h * 0.5, -d / 2 + 2.1, 1.7, h, 1.8, 'agedTeak', 0.16).rotation.x = -0.12
-    k.box(g, at, h * 0.45, 0, 1.3, 2.3, d - 4, 'agedTeak', 0.14)
-    k.box(g, at, h * 0.67, 0.4, 2.5, 1, d - 2.4, 'agedTeak', 0.3)
-  }
-  for (const z of [-1, 1]) k.box(g, 0, h * 0.44, z * (d / 2 - 1.9), w - 3.6, 2.2, 1.1, 'agedTeak', 0.14)
-  k.box(g, 0, h * 0.965, -d / 2 + 0.2, w - 3.4, 2.4, 1.1, 'agedTeak', 0.2)
-  k.box(g, 0, h * 0.56, -d / 2 + 1.9, w - 3.4, 1.6, 0.9, 'agedTeak', 0.16)
-  const cloth = k.mat('sling', 'linen')
-  cloth.side = T.DoubleSide
-  const sling = k.geometry('sling', () => {
-    const sheet = new T.PlaneGeometry(1, 1, 10, 10)
-    const { position } = sheet.attributes
-    for (let n = 0; n < position.count; n++) {
-      const x = position.getX(n) * 2,
-        y = position.getY(n) * 2
-      position.setZ(n, -0.9 * (1 - x * x) * (1 - y * y * 0.4))
-    }
-    sheet.computeVertexNormals()
-    return sheet
-  })
-  const base = k.add(g, sling, cloth, 0, h * 0.505, 0.2)
-  base.scale.set(w - 3.6, d - 3.6, 1)
-  base.rotation.x = -Math.PI / 2
-  const rest = k.add(g, sling, cloth, 0, h * 0.755, -d / 2 + 1.15)
-  rest.scale.set(w - 3.6, h * 0.38, 0.8)
-  rest.rotation.x = -0.12
 }
 
 // Storage console between couch sections: a cloth-covered box with a wood lid set down inside its lip.

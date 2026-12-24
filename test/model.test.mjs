@@ -319,6 +319,11 @@ test('chair seats fit below a table, but a leg, chair back or raised seat still 
   for (const change of [{ z: 55 }, { x: 69 }, { y: 10 }]) {
     assert.match(itemIssues({ ...chair, ...change }, r, [table])[0], /Overlaps/)
   }
+  // The legs of the teak table stand at its corners, so a chair can be anywhere between them.
+  Object.assign(table, { finish: 'teak', w: 73, d: 40, h: 29.5 })
+  Object.assign(chair, { x: 63, z: 57, w: 25, d: 25, h: 38, r: 0 })
+  assert.deepEqual(itemIssues(chair, r, [chair, table]), [])
+  assert.match(itemIssues({ ...chair, x: 57 }, r, [table])[0], /Overlaps/)
 })
 
 test('an overhanging peninsula only admits the lower part of the stool within its real seating recess', () => {

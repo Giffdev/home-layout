@@ -1454,6 +1454,7 @@ test('solid shapes show their outside, not the inside of their far walls', (t) =
     { kind: 'toilet', w: 18, d: 29, h: 28 },
     { kind: 'keyboard', w: 50.5, d: 11.4375, h: 25.5 },
     { kind: 'fiberBox', w: 5.25, d: 1.25, h: 10.125, y: 40 },
+    { kind: 'table', w: 73, d: 40, h: 29.5, finish: 'teak' },
   ]) {
     const { object, hits } = show(t, item)
     // Rays also meet a surface from behind here, where it would not be drawn.
@@ -1593,6 +1594,29 @@ test('a parked car is as long, wide and tall as its entry says', (t) => {
   )
   assert.ok(Math.abs(wide - item.w) < 1, `wide ${wide}`)
   assert.ok(max.x - min.x > item.w + 6)
+})
+
+test('the teak chair and table fill their entries, and the arms pass under the apron', (t) => {
+  const part = new T.Box3()
+  const built = ({ w, d, h, ...item }) => {
+    const { object, hit } = show(t, { finish: 'teak', w, d, h, ...item })
+    const whole = new T.Box3()
+    object.traverse((o) => {
+      if (o.isMesh && !(o.material instanceof T.MeshBasicMaterial)) whole.union(part.setFromObject(o, true))
+    })
+    const { x, y, z } = whole.getSize(new T.Vector3())
+    // The cap of the umbrella hole stands a little above the top.
+    assert.ok(Math.abs(x - w) < 0.1 && Math.abs(y - h) < 0.3 && Math.abs(z - d) < 0.1, `${x}, ${y}, ${z}`)
+    return hit
+  }
+  const chair = built({ kind: 'seat', w: 25, d: 25, h: 38 }),
+    table = built({ kind: 'table', w: 73, d: 40, h: 29.5 })
+  const arm = chair([11.4, 60, 5], [0, -1, 0]).point.y
+  assert.ok(Math.abs(arm - 25.5) < 0.05, `arm ${arm}`)
+  // Up from below, across the apron on the long side: nothing hangs lower than 26 in between the legs.
+  const under = Array.from({ length: 40 }, (_, n) => table([10, 1, 10 + n / 4], [0, 1, 0])?.point.y ?? 99)
+  assert.ok(Math.abs(Math.min(...under) - 26) < 0.05, `apron ${Math.min(...under)}`)
+  assert.ok(table([35, 60, 18], [0, -1, 0]).point.y > 29.4 && table([35, -1, 18], [0, 1, 0]).point.y < 0.1)
 })
 
 test('no grass stands on a slab or leans over its edge', (t) => {

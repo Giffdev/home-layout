@@ -569,14 +569,21 @@ function solids(i: Item) {
   return [part(i, 0, 0, i.w * 0.47, i.d), part(i, 0, i.d * 0.04, i.w, 1.8)]
 }
 
+// Where the legs of a table stand from its middle, and their thickness. The teak one stands on its corners.
+export const tableLegs = ({ w, d, finish }: Item) =>
+  finish === 'teak'
+    ? { x: w / 2 - 1.875, z: d / 2 - 2.125, size: 2.75 }
+    : { x: w * 0.405, z: d * 0.405, size: 2.8 }
+
 // A tucked seat can pass beneath the top, but not through its legs or the chair back.
 function chairFits(seat: Item, table: Item) {
   if (seat.kind !== 'seat' || table.kind !== 'table' || seat.y + seat.h * 0.56 > table.y + table.h * 0.926)
     return false
   if (overlap(part(seat, 0, -seat.d * 0.39, seat.w, seat.d * 0.22), perimeter(table))) return false
-  for (const x of [-0.405, 0.405])
-    for (const z of [-0.405, 0.405])
-      if (overlap(perimeter(seat), part(table, table.w * x, table.d * z, 2.8, 2.8))) return false
+  const legs = tableLegs(table)
+  for (const x of [-legs.x, legs.x])
+    for (const z of [-legs.z, legs.z])
+      if (overlap(perimeter(seat), part(table, x, z, legs.size, legs.size))) return false
   return true
 }
 

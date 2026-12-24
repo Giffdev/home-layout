@@ -2290,10 +2290,19 @@ function rainGutter(
   k.box(gutter, 0, 1.25, sign * 4.6, span + 0.5, 0.78, 0.82, 'trim', 0.2)
 }
 
-function drain(k: Kit, scene: T.Scene, x: number, edge: number, top: number, wall: number, bottom: number) {
+function drain(
+  k: Kit,
+  scene: T.Scene,
+  x: number,
+  edge: number,
+  top: number,
+  wall: number,
+  bottom: number,
+  steep = 0.68,
+) {
   const dir = Math.sign(edge - wall)
   const mid = wall + dir * 2.65
-  const fall = Math.max(10, Math.abs(edge - mid) * 0.68)
+  const fall = Math.max(10, Math.abs(edge - mid) * steep)
   const bend = top - 4 - fall
   k.box(scene, x, top - 2, edge, 2.8, 5, 3.25, 'trim', 0.27)
   k.box(
@@ -2319,6 +2328,7 @@ function houseRoof(
   stairwell?: Rect,
   corner?: Point,
   lowerRoof?: (along: number) => number,
+  soil: (x: number, z: number) => number = () => 0,
 ) {
   const { x, z, w, d } = bounds(rooms)
   const upper = rooms[0].level === 'upper'
@@ -2428,6 +2438,14 @@ function houseRoof(
     rainGutter(k, scene, (start + right + inset) / 2, edge - 0.5, end, right - start + 2 - inset, sign)
     const spill = upper && sign > 0 ? corner : undefined
     const wall = end - sign * overhang
+    if (!upper && sign > 0) {
+      // Behind the main floor it goes around the corner and down the side of the house, clear of the deck.
+      const beside = side + 2.6,
+        ground = soil(beside, wall - 2.4)
+      drain(k, scene, beside, end + 2.5, edge, wall - 5.05, ground, 0.5)
+      k.box(scene, beside, ground + 1, wall - 2.4, 3.6, 4, 4.1, 'graphite', 0.3)
+      continue
+    }
     const foot = spill && lowerRoof ? lowerRoof(wall + 3) + 1 : upper ? 57 : 0
     const at = spill ? spill.x - 1.6 : side + (upper ? 5 : -5)
     drain(k, scene, at, end + sign * 2.5, edge, wall, foot)
@@ -2988,7 +3006,22 @@ function streetElevation(k: Kit, scene: T.Scene, doc: Project, walk: boolean) {
     const join =
       level === 'main' && junction !== undefined && junction <= x && junction > x - w ? junction : undefined
     const below = level === 'upper' ? doc.rooms.filter((r) => r.level === 'main') : []
-    houseRoof(k, scene, wing, join, wellAndNook, corner, below.length ? roofLine(below).surface : undefined)
+    const soil = (at: number, along: number) => {
+      const yard = doc.rooms.find(
+        (r) => outside(r) && at >= r.x && at <= r.x + r.w && along >= r.z && along <= r.z + r.d,
+      )
+      return yard ? floorHeight(yard, along, at) : 0
+    }
+    houseRoof(
+      k,
+      scene,
+      wing,
+      join,
+      wellAndNook,
+      corner,
+      below.length ? roofLine(below).surface : undefined,
+      soil,
+    )
   }
   return facing
 }

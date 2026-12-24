@@ -1703,11 +1703,19 @@ export class Kit {
     const key = tone + (cloth ? (cloth === true ? '-cloth' : `-${cloth}`) : vertical ? '-vertical' : '')
     if (!this.shades.has(key)) {
       const surface = new T.MeshStandardMaterial({ color: color(tone), roughness: 0.82 })
-      const grain = (diff: Scan, normal: Scan, amount: number, across = 1, inches?: number) => {
+      const grain = (
+        diff: Scan,
+        normal: Scan,
+        amount: number,
+        across = 1,
+        inches?: number,
+        // How much longer the figure is drawn out along the grain.
+        stretch = 1,
+      ) => {
         const repeat = this.trueScale && inches ? 1 : across
         if (this.trueScale && inches) surface.userData.inches = inches
-        surface.map = this.texture(diff, repeat, repeat, vertical)
-        surface.normalMap = this.texture(normal, repeat, repeat, vertical)
+        surface.map = this.texture(diff, repeat / stretch, repeat, vertical)
+        surface.normalMap = this.texture(normal, repeat / stretch, repeat, vertical)
         surface.normalScale.setScalar(amount)
       }
       if (cloth) {
@@ -1741,7 +1749,7 @@ export class Kit {
         ].includes(tone)
       ) {
         // Weathered teak has a fine straight grain and no polish left.
-        if (tone === 'agedTeak') grain('grain', 'grainN', 0.1, 1, 13)
+        if (tone === 'agedTeak') grain('grain', 'grainN', 0.1, 1, 11, 4)
         else grain('grain', 'grainN', 0.16, 1, 26)
         surface.roughness =
           tone === 'teak' ||
