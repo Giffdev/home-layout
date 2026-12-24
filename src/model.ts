@@ -609,7 +609,9 @@ const project = z.object({
   checks: z.record(z.string(), check).default({}),
   // Square feet in the county's public record: what the model adds up to can be compared with it, and the lot is
   // taken from it.
-  publicRecord: z.object({ finished: size, garage: nonnegative, lot: size.optional() }).optional(),
+  publicRecord: z
+    .object({ finished: size.optional(), garage: nonnegative.optional(), lot: size.optional() })
+    .optional(),
 })
 export type Room = z.infer<typeof room>
 export type Item = z.infer<typeof piece>

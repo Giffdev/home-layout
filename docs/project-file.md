@@ -74,6 +74,12 @@ was. `kinds` in `src/model.ts` lists what can be drawn; anything else can be a `
 Records hold a name, room, model, serial number, price, seller, order number, purchase note and attachments. An item
 points to its record with `inventoryId`. The read-only walkthrough never includes any of it.
 
+## Public record
+
+`publicRecord` holds the county's figures in square feet: `finished`, `garage` and `lot`. The app shows them next to what
+the model adds up to. The read-only walkthrough shows the lot, but not the other two. Leave `lot` out if you don't want
+to share it.
+
 ## Check a home
 
 ```bash

@@ -19,6 +19,8 @@ export function viewerProject(doc) {
   return {
     name: 'Home walkthrough',
     version: doc.version,
+    // The lot is listed with the other areas. The county's figures for the house stay behind.
+    publicRecord: doc.publicRecord?.lot ? { lot: Number(doc.publicRecord.lot) } : undefined,
     rooms: doc.rooms.map((r) => ({
       ...fields(r, [
         ...position,

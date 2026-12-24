@@ -90,12 +90,17 @@ const fixture = {
 }
 
 test('only the saved layout and display data are sent to a viewer', () => {
-  const snapshot = viewerProject({ ...fixture, publicRecord: { finished: 1200, garage: 400 } })
+  const snapshot = viewerProject({ ...fixture, publicRecord: { finished: 1234, garage: 432, lot: 6543 } })
   assert.doesNotMatch(
     JSON.stringify(snapshot),
-    /hidden|inventory|readings|checks|serial|evidence|paidCents|purchased|orderNumber|currency|discogs|product|publicRecord|654321/,
+    /hidden|inventory|readings|checks|serial|evidence|paidCents|purchased|orderNumber|currency|discogs|product|1234|432|654321/,
   )
   const loaded = readProject(snapshot)
+  assert.deepEqual(loaded.publicRecord, { lot: 6543 })
+  assert.equal(
+    viewerProject({ ...fixture, publicRecord: { finished: 1234, garage: 432 } }).publicRecord,
+    undefined,
+  )
   assert.equal(loaded.rooms[0].name, 'Office')
   assert.equal(loaded.layouts[0].items[0].kind, 'chair')
   assert.equal(loaded.layouts.length, 1)

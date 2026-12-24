@@ -90,9 +90,10 @@ export function AreaNote({
             Floors are measured to the outside of the walls, the way homes are listed, and stairs count once.
             Rooms on their own are measured inside the walls. Outdoor areas are to the nearest 10 sq ft.
           </p>
-          {record && (
+          {record?.finished && (
             <p>
-              County record: {feet(record.finished)} sq ft finished, {feet(record.garage)} sq ft garage
+              County record: {feet(record.finished)} sq ft finished
+              {record.garage ? `, ${feet(record.garage)} sq ft garage` : ''}
               {record.lot ? `, ${feet(record.lot)} sq ft lot` : ''}.
             </p>
           )}
