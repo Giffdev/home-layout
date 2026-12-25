@@ -964,6 +964,8 @@ export function underCorners(k: Kit, scene: T.Object3D, deck: Room, lawn: Room) 
 export function underDeck(k: Kit, scene: T.Object3D, deck: Room, patio: Room, steps?: Stair) {
   const tall = deck.y - patio.y
   k.box(scene, deck.x + 11, patio.y + tall / 2 - 1, deck.z + deck.d / 2, 1, tall - 2, deck.d, 'black')
+  // Earth in front of that, for whoever looks in beside the stairs.
+  k.box(scene, deck.x + 5.5, patio.y - 1.2, deck.z + deck.d / 2, 11, 1.5, deck.d, 'black')
   if (!steps) return
   const rise = (deck.y - patio.y - 12) / steps.count
   for (let n = 0; n < 4; n++) {

@@ -62,6 +62,29 @@ const checked = (r: Retail) => day.format(new Date(r.checked))
 const letters = (n: number): string =>
   n > 26 ? letters(Math.floor((n - 1) / 26)) + letters(((n - 1) % 26) + 1) : String.fromCharCode(64 + n)
 
+type Column = { title: string; width: number; wrap?: boolean; align?: 'right' | 'center'; format?: string }
+// How many lines a text takes in a column of this width. Excel sets it in 11 point Arial, breaks it between words, and
+// gives a column 8 pixels to a unit, less a little space at its sides.
+function lines(pen: CanvasRenderingContext2D, text: string, width: number) {
+  const room = width * 8 - 9,
+    size = (part: string) => pen.measureText(part).width
+  return text.split('\n').reduce((total, part) => {
+    let line = '',
+      count = 1
+    for (const word of part.split(' ')) {
+      const longer = line ? `${line} ${word}` : word
+      if (size(longer) <= room) {
+        line = longer
+        continue
+      }
+      if (line) count++
+      count += Math.ceil(size(word) / room) - 1
+      line = word
+    }
+    return total + count
+  }, 0)
+}
+
 async function exportList(doc: Project, bundle: boolean) {
   // The files themselves only come with the backup, so only there does a list of them help.
   const withEvidence = bundle && doc.inventory.some((a) => a.evidence.length)
@@ -73,48 +96,70 @@ async function exportList(doc: Project, bundle: boolean) {
   const withRetail = doc.inventory.some((a) => a.retail && a.paidCents === undefined)
   const withCategories = doc.inventory.some(categoryOf)
   const withNotes = doc.inventory.some((a) => a.purchaseNote)
-  const headers = [
-    'Record ID',
-    ...(withCategories ? ['Category'] : []),
-    'Item',
-    'Model',
-    'Quantity',
-    'Serial number(s)',
-    'Purchase date',
-    ...(withEvidence ? ['Evidence files'] : []),
+  const inches = { width: 13.375, align: 'right', format: '#,##0.0##' } as const
+  const columns: Column[] = [
+    { title: 'Record ID', width: 20 },
+    ...(withCategories ? [{ title: 'Category', width: 22.5 }] : []),
+    { title: 'Item', width: 50, wrap: true },
+    { title: 'Model', width: 25, wrap: true },
+    { title: 'Quantity', width: 10.875, align: 'right', format: '0' },
+    { title: 'Serial number(s)', width: 17.5 },
+    { title: 'Purchase date', width: 15, align: 'right' },
+    ...(withEvidence ? [{ title: 'Evidence files', width: 52, wrap: true }] : []),
     ...(withPurchases
-      ? ['Total price (all units)', 'Currency', 'Price type', 'Purchased from', 'Order number']
+      ? [
+          {
+            title: 'Total price (all units)',
+            width: 17.5,
+            align: 'right',
+            format: '#,##0.00;(#,##0.00);"-"',
+          } as const,
+          { title: 'Currency', width: 11.625, align: 'center' } as const,
+          { title: 'Price type', width: 29.125 },
+          { title: 'Purchased from', width: 31.625 },
+          { title: 'Order number', width: 23.375 },
+        ]
       : []),
-    ...(withNotes ? ['Purchase note'] : []),
-    ...(withRetail ? ['Store price source'] : []),
-    'Room',
+    ...(withNotes ? [{ title: 'Purchase note', width: 50, wrap: true }] : []),
+    ...(withRetail ? [{ title: 'Store price source', width: 46.625 }] : []),
+    { title: 'Room', width: 20.875 },
     ...(withSpecs
-      ? ['Product width', 'Product depth', 'Product height', 'Unit', 'Finish', 'Size basis', 'Product source']
+      ? [
+          { title: 'Product width', ...inches },
+          { title: 'Product depth', ...inches },
+          { title: 'Product height', ...inches },
+          { title: 'Unit', width: 9.125, align: 'center' } as const,
+          { title: 'Finish', width: 30, wrap: true },
+          { title: 'Size basis', width: 50, wrap: true },
+          { title: 'Product source', width: 36.625 },
+        ]
       : []),
     ...(withMusic
       ? [
-          'Artist',
-          'Release year / region',
-          'Format',
-          'Label / catalog number',
-          'Discogs release ID',
-          'Release URL',
+          { title: 'Artist', width: 30, wrap: true },
+          { title: 'Release year / region', width: 27.5 },
+          { title: 'Format', width: 40, wrap: true },
+          { title: 'Label / catalog number', width: 40, wrap: true },
+          { title: 'Discogs release ID', width: 17.5 },
+          { title: 'Release URL', width: 36.625 },
         ]
       : []),
   ]
-  const priceColumn = headers.indexOf('Total price (all units)')
-  const nameColumn = headers.indexOf('Item')
   const data: SheetData = [
-    headers.map((value) => ({
-      value,
+    columns.map(({ title, align }) => ({
+      value: title,
       fontWeight: 'bold',
       type: String,
       backgroundColor: '#58233A',
       color: '#FFFFFF',
-      height: 25,
+      height: 36,
+      align: align ?? 'left',
       alignVertical: 'center',
+      wrap: true,
     })),
   ]
+  const pen = document.createElement('canvas').getContext('2d')!
+  pen.font = '14.667px Arial'
   const files: Record<string, Uint8Array> = {}
   for (const [index, a] of doc.inventory.entries()) {
     const paths = a.evidence.map((file, j) => {
@@ -126,7 +171,7 @@ async function exportList(doc: Project, bundle: boolean) {
     const store = a.paidCents === undefined ? a.retail : undefined
     const total = store ? store.cents * a.qty : a.paidCents
     const source = store
-      ? `${a.qty > 1 ? `${a.qty} × ${usd(store.cents)} at ` : ''}${store.seller}, ${checked(store)}${store.note ? ` (${store.note})` : ''}\n${store.source}`
+      ? `${a.qty > 1 ? `${a.qty} × ${usd(store.cents)} at ` : ''}${store.seller}, ${checked(store)}${store.note ? ` (${store.note})` : ''} ? ${store.source}`
       : ''
     const fields = [
       a.id,
@@ -172,49 +217,27 @@ async function exportList(doc: Project, bundle: boolean) {
         release ? `https://www.discogs.com/release/${release.releaseId}` : '',
       )
     }
+    const rows = fields.map((value, n) => (columns[n].wrap ? lines(pen, String(value), columns[n].width) : 1))
     data.push(
-      fields.map((value, column) => ({
-        type: typeof value === 'number' ? Number : String,
-        value,
-        format: column === priceColumn && typeof value === 'number' ? '#,##0.00;(#,##0.00);"-"' : undefined,
-        backgroundColor: index % 2 ? '#F7F4EF' : '#FFFFFF',
-        fontWeight: column === nameColumn ? 'bold' : undefined,
-        alignVertical: 'center',
-        wrap: true,
-        height: Math.max(
-          36,
-          withEvidence ? paths.length * 17 : 0,
-          Math.ceil(a.name.length / 36) * 18,
-          Math.ceil((a.purchasedFrom?.length ?? 0) / 32) * 17,
-          Math.ceil((a.orderNumber?.length ?? 0) / 18) * 17,
-          Math.ceil((a.purchaseNote?.length ?? 0) / 42) * 18,
-          source.split('\n').reduce((n, line) => n + Math.ceil(line.length / 54), 0) * 17,
-          Math.ceil((a.discogs?.format.length ?? 0) / 38) * 18,
-          Math.ceil((a.discogs?.label.length ?? 0) / 38) * 18,
-          Math.ceil((a.product?.source.length ?? 0) / 49) * 18,
-          Math.ceil((a.product?.basis.length ?? 0) / 37) * 18,
-        ),
-      })),
+      fields.map((value, n) => {
+        const { align, format, wrap } = columns[n]
+        const number = typeof value === 'number'
+        return {
+          type: number ? Number : String,
+          value,
+          format: number ? format : undefined,
+          backgroundColor: index % 2 ? '#F7F4EF' : '#FFFFFF',
+          align: align ?? 'left',
+          alignVertical: 'top',
+          wrap,
+          height: 14.25 * Math.max(...rows),
+        }
+      }),
     )
   }
   const workbook = await writeXlsxFile(data, {
     sheet: 'Home inventory',
-    columns: [
-      38,
-      ...(withCategories ? [25] : []),
-      47,
-      26,
-      12,
-      30,
-      18,
-      ...(withEvidence ? [52] : []),
-      ...(withPurchases ? [25, 14, 29, 40, 23] : []),
-      ...(withNotes ? [54] : []),
-      ...(withRetail ? [68] : []),
-      24,
-      ...(withSpecs ? [18, 18, 18, 10, 32, 50, 68] : []),
-      ...(withMusic ? [38, 30, 50, 50, 23, 51] : []),
-    ].map((width) => ({ width })),
+    columns: columns.map(({ width }) => ({ width })),
     fontFamily: 'Arial',
     fontSize: 11,
     stickyRowsCount: 1,
@@ -223,7 +246,7 @@ async function exportList(doc: Project, bundle: boolean) {
   // Filter buttons on the header row, which the library has no setting for.
   const book = unzipSync(new Uint8Array(await workbook.arrayBuffer()))
   const sheet = 'xl/worksheets/sheet1.xml'
-  const corner = `${letters(headers.length)}${data.length}`
+  const corner = `${letters(columns.length)}${data.length}`
   book[sheet] = strToU8(
     strFromU8(book[sheet]).replace('</sheetData>', `</sheetData><autoFilter ref="A1:${corner}"/>`),
   )
