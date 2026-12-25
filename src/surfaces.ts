@@ -70,6 +70,12 @@ const swatches = {
   agedTeak: [180, 149, 131],
   violet: [150, 60, 232],
   plum: [104, 62, 110],
+  // Petals.
+  iris: [104, 88, 176],
+  orchid: [188, 122, 178],
+  burgundy: [82, 45, 48],
+  butter: [245, 217, 104],
+  larkspur: [74, 98, 168],
   eggshell: [226, 225, 220],
   fog: [190, 197, 199],
   fogPad: [176, 183, 186],

@@ -533,6 +533,7 @@ export const surface = (i: Item) =>
     'rug',
     'doormat',
     'bedPlant',
+    'flowers',
     'path',
     'gravel',
     'circle',

@@ -76,7 +76,6 @@ async function exportList(doc: Project, bundle: boolean) {
   const headers = [
     'Record ID',
     ...(withCategories ? ['Category'] : []),
-    'Room',
     'Item',
     'Model',
     'Quantity',
@@ -88,6 +87,7 @@ async function exportList(doc: Project, bundle: boolean) {
       : []),
     ...(withNotes ? ['Purchase note'] : []),
     ...(withRetail ? ['Store price source'] : []),
+    'Room',
     ...(withSpecs
       ? ['Product width', 'Product depth', 'Product height', 'Unit', 'Finish', 'Size basis', 'Product source']
       : []),
@@ -131,7 +131,6 @@ async function exportList(doc: Project, bundle: boolean) {
     const fields = [
       a.id,
       ...(withCategories ? [categoryOf(a) ?? ''] : []),
-      location(doc, a),
       a.name,
       a.model,
       a.qty,
@@ -149,6 +148,7 @@ async function exportList(doc: Project, bundle: boolean) {
       )
     if (withNotes) fields.push(a.purchaseNote ?? '')
     if (withRetail) fields.push(source)
+    fields.push(location(doc, a))
     if (withSpecs) {
       const ref = a.product
       fields.push(
@@ -202,7 +202,6 @@ async function exportList(doc: Project, bundle: boolean) {
     columns: [
       38,
       ...(withCategories ? [25] : []),
-      24,
       47,
       26,
       12,
@@ -212,6 +211,7 @@ async function exportList(doc: Project, bundle: boolean) {
       ...(withPurchases ? [25, 14, 29, 40, 23] : []),
       ...(withNotes ? [54] : []),
       ...(withRetail ? [68] : []),
+      24,
       ...(withSpecs ? [18, 18, 18, 10, 32, 50, 68] : []),
       ...(withMusic ? [38, 30, 50, 50, 23, 51] : []),
     ].map((width) => ({ width })),

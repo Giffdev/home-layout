@@ -120,6 +120,7 @@ function Symbol({ i }: { i: Item }) {
       'tree',
       'hibiscus',
       'roseBush',
+      'flowers',
       'shrub',
       'boulder',
       'plant',

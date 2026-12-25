@@ -1619,6 +1619,51 @@ test('the teak chair and table fill their entries, and the arms pass under the a
   assert.ok(table([35, 60, 18], [0, -1, 0]).point.y > 29.4 && table([35, -1, 18], [0, 1, 0]).point.y < 0.1)
 })
 
+test('each flowering plant keeps its form in a guest copy, and fills about the size it was entered with', (t) => {
+  t.mock.method(Kit.prototype, 'texture', () => new T.Texture())
+  const plants = {
+    azalea: [42, 40, 40],
+    bleedingHeart: [30, 30, 28],
+    bugloss: [22, 22, 24],
+    butterflyBush: [60, 60, 66],
+    columbine: [16, 16, 25],
+    coralBells: [16, 16, 17],
+    delphinium: [26, 26, 56],
+    gerbera: [13, 13, 13],
+    hedge: [18, 18, 17],
+    petunia: [70, 8, 10],
+    rhododendron: [46, 62, 48],
+    rose: [90, 30, 52],
+    salvia: [28, 26, 22],
+  }
+  const forms = new Set()
+  for (const [species, [w, d, h]] of Object.entries(plants)) {
+    const project = structuredClone(fixture)
+    const item = { id: 'plant', name: 'hidden', kind: 'flowers', species, finish: 'rose', room: 'room' }
+    project.layouts[1].items = [{ ...item, x: 100, z: 100, w, d, h }]
+    const doc = readProject(viewerProject(project))
+    const world = makeWorld(doc, doc.layouts[0].items, 'all', true)
+    t.after(() => world.dispose())
+    world.scene.updateMatrixWorld(true)
+    const whole = new T.Box3(),
+      part = new T.Box3()
+    let points = 0
+    world.scene.traverse((o) => {
+      if (o.userData.pick?.id !== doc.layouts[0].items[0].id) return
+      o.traverse((mesh) => {
+        if (!mesh.isMesh || mesh.material instanceof T.MeshBasicMaterial) return
+        whole.union(part.setFromObject(mesh, true))
+        points += mesh.geometry.attributes.position.count * (mesh.count ?? 1)
+      })
+    })
+    const { x, y, z } = whole.getSize(new T.Vector3())
+    assert.ok(y > h * 0.75 && y < h * 1.35 + 9, `${species} is ${y} high`)
+    assert.ok(x > w * 0.7 && x < w * 1.45 + 6 && z > d * 0.6 && z < d * 1.7 + 8, `${species} is ${x} by ${z}`)
+    forms.add(points)
+  }
+  assert.equal(forms.size, Object.keys(plants).length)
+})
+
 test('no grass stands on a slab or leans over its edge', (t) => {
   t.mock.method(Kit.prototype, 'texture', () => new T.Texture())
   const project = structuredClone(fixture)

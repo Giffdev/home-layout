@@ -69,6 +69,9 @@ their fields in `src/model.ts`.
 The first layout is how the home is now. Moving furniture in the app starts a copy of it, so the original stays as it
 was. `kinds` in `src/model.ts` lists what can be drawn; anything else can be a `box` of the right size.
 
+Garden plants are items of kind `flowers` with a `species`, such as `rhododendron`, `rose`, `salvia` or `coralBells`. Their
+`finish` colors the petals. `src/flowers.ts` draws them, always in bloom.
+
 ## Inventory
 
 Records hold a name, category, room, model, serial number, seller, order number, purchase note and attachments. An item

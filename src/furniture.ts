@@ -11,7 +11,7 @@ import {
   retainingEdge,
   surface,
 } from './geometry.ts'
-import { reflects } from './forms.ts'
+import { loft, reflects } from './forms.ts'
 import { blockWall } from './masonry.ts'
 import { Kit, color, seeded, type Fabric, type Tone } from './surfaces.ts'
 import { houseplant, plantingBed, terrace, tree } from './planting.ts'
@@ -1383,13 +1383,66 @@ export function furniture(k: Kit, i: Item, r: Room, records: string[] = [], clea
       box(0.405, 0.14, 0.505, 0.149, 0.095, 0.023, 'charcoal', 0.09)
       break
     case 'airFryer':
-      box(0, 0.508, -0.064, 0.988, 0.984, 0.812, f, 1.85)
-      box(0, 0.323, -0.038, 1, 0.582, 0.819, 'platinum', 1.7)
-      box(0, 0.644, -0.041, 0.981, 0.056, 0.81, 'graphite', 0.3)
-      box(0, 0.826, 0.328, 0.749, 0.203, 0.05, 'screen', 0.28)
-      cyl(0, 0.757, 0.363, 0.079, 0.039, 'steel').rotation.x = Math.PI / 2
-      box(0, 0.368, 0.422, 0.126, 0.455, 0.139, 'black', 0.38)
-      box(0, 0.382, 0.491, 0.07, 0.372, 0.018, 'graphite', 0.1)
+      // Steel basket under a steel body, with a black rim between them and a black lid on top.
+      for (const [part, tone, rows] of [
+        [
+          'basket',
+          'platinum',
+          [
+            [0.045, 0.95],
+            [0.07, 0.98],
+            [0.44, 1],
+          ],
+        ],
+        [
+          'rim',
+          f,
+          [
+            [0.012, 0.9],
+            [0.05, 0.955],
+            [0.441, 1.002],
+            [0.49, 1.004],
+            [0.5, 0.94],
+            [0.54, 0.94],
+          ],
+        ],
+        [
+          'body',
+          'platinum',
+          [
+            [0.54, 0.965],
+            [0.75, 0.945],
+            [0.92, 0.92],
+          ],
+        ],
+        [
+          'lid',
+          f,
+          [
+            [0.915, 0.93],
+            [0.955, 0.93],
+            [0.985, 0.88],
+            [1, 0.74],
+            [1.0001, 0.01],
+          ],
+        ],
+      ] as const)
+        k.add(
+          g,
+          loft(
+            k,
+            `air-fryer-${part}:${w}:${d}:${h}`,
+            rows.map(([y, s]) => ({ y: y * h, w: w * s, d: d * 0.9 * s, z: -0.05 * d, p: 5 })),
+          ),
+          tone,
+          0,
+          0,
+          0,
+        )
+      box(0, 0.735, 0.385, 0.69, 0.35, 0.03, 'screen', 0.13)
+      cyl(0, 0.69, 0.408, 0.066, 0.034, 'steel').rotation.x = Math.PI / 2
+      box(0, 0.27, 0.42, 0.165, 0.42, 0.1, 'black', 0.3)
+      box(0, 0.265, 0.478, 0.096, 0.4, 0.024, 'platinum', 0.14)
       for (const side of [-1, 1]) box(0.307 * side, 0.019, -0.04, 0.18, 0.038, 0.527, 'black')
       break
     case 'induction': {

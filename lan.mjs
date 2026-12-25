@@ -135,7 +135,7 @@ export function viewerProject(doc) {
         name: 'Saved layout',
         items: items.map((i) => ({
           ...fields(i, [...position, 'room', 'kind', 'r', 'finish', 'arm', 'aim', 'canopy', 'screens']),
-          species: i.kind === 'tree' ? i.species : undefined,
+          species: ['tree', 'flowers'].includes(i.kind) ? i.species : undefined,
           rise: i.kind === 'stringLights' ? i.rise : undefined,
           artwork: ['wallArt', ...shelves, ...guitars].includes(i.kind) ? i.artwork : undefined,
           spines: shelves.includes(i.kind) ? i.spines?.map((s) => s.map(Number)) : undefined,

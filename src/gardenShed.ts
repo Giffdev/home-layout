@@ -854,7 +854,7 @@ function stored(k: Kit, g: T.Group) {
     back - 44,
   )
 
-  // Garden shed: two sets of shelves on the back wall beside the divider, a sprayer, a spreader and a round light.
+  // Garden shed: two sets of shelves on the back wall beside the divider, a sprayer and a spreader. There is no light: the shed has no power.
   const shelf = (x: number, w: number, d: number, levels: number, h: number, tone: Tone, thick: number) => {
     const z = back - 5 - d / 2
     for (const a of [-1, 1])
@@ -890,12 +890,4 @@ function stored(k: Kit, g: T.Group) {
     k.cylinder(g, 282 + x, floor + 4.5, front + 52, 4.5, 1.6, 'black').rotation.z = north
   const grip = k.box(g, 282, floor + 27, front + 41, 1, 32, 1, 'black')
   grip.rotation.x = -0.75
-  k.add(
-    g,
-    k.geometry('shed-lamp', () => new T.SphereGeometry(3.4, 24, 12)),
-    'frost',
-    250,
-    shedLow(935) - 6,
-    935,
-  ).scale.set(1, 0.5, 1)
 }

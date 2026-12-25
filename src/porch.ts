@@ -42,16 +42,19 @@ function newel(k: Kit, g: T.Object3D, x: number, z: number, from: number, to: nu
   k.add(g, cap, 'trim', x, to + 1.35, z)
 }
 
-// A flat rail over one on edge, between two points on its center line.
-function rail(k: Kit, g: T.Object3D, a: V3, b: V3) {
+// A flat rail over one on edge, between two points on its center line. `ends` moves the two ends of each piece
+// further out, or in where another rail passes in front of them.
+type Ends = { cap: [number, number]; web: [number, number] }
+function rail(k: Kit, g: T.Object3D, a: V3, b: V3, ends: Ends = { cap: [0, 0], web: [0, 0] }) {
   const [dx, dy, dz] = [b[0] - a[0], b[1] - a[1], b[2] - a[2]]
   const beam = new T.Group()
   beam.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2)
   beam.rotation.set(-Math.atan2(dy, Math.hypot(dx, dz)), Math.atan2(dx, dz), 0, 'YXZ')
   g.add(beam)
   const long = Math.hypot(dx, dy, dz)
-  k.box(beam, 0, -0.75, 0, 3.6, 1.5, long, 'trim', 0.1)
-  k.box(beam, 0, -3.25, 0, 1.7, 3.4, long, 'trim', 0.06)
+  const { cap, web } = ends
+  k.box(beam, 0, -0.75, (cap[1] - cap[0]) / 2, 3.6, 1.5, long + cap[0] + cap[1], 'trim', 0.1)
+  k.box(beam, 0, -3.25, (web[1] - web[0]) / 2, 1.7, 3.4, long + web[0] + web[1], 'trim', 0.06)
 }
 
 // `wall` is the front of the room that stands forward beside the door, where the rail on that side ends.
@@ -139,12 +142,14 @@ export function frontPorch(k: Kit, g: T.Object3D, s: Stair, height: number, pad:
     for (const z of along(z0, z1))
       picket(x + side * 0.3, z, nose(z) - 11, y0 + ((y1 - y0) * (z - z0)) / (z1 - z0) - 2.6)
     const outer = side < 0 ? start : end - 1.8
-    rail(k, g, [x + (side * post) / 2, height + hold, top], [outer, height + hold, top])
+    // At the open corner it runs on to the outside, and the rail along the side ends against its back.
+    const ends: Ends | undefined = side > 0 ? { cap: [0, 1.8], web: [0, 0.85] } : undefined
+    rail(k, g, [x + (side * post) / 2, height + hold, top], [outer, height + hold, top], ends)
     const [a, b] = side < 0 ? [outer, x - post / 2] : [x + post / 2, outer]
     for (const at of along(a, b)) picket(at, top - 0.2, height - 10.5, height + hold - 1)
   }
   const rim = end - 1.8
-  rail(k, g, [rim, height + hold, top - 1.8], [rim, height + hold, wall])
+  rail(k, g, [rim, height + hold, top], [rim, height + hold, wall], { cap: [-1.8, 0], web: [-0.85, 0] })
   for (const z of [top, ...along(top, wall)]) picket(rim + 1.4, z, height - 10.5, height + hold - 1)
   k.add(
     g,

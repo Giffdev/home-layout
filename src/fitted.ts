@@ -41,6 +41,7 @@ import { patioTable, slingChair } from './patioSet.ts'
 import { realSpines } from './realSpines.ts'
 import { sculpted } from './sculpted.ts'
 import { gardenShed } from './gardenShed.ts'
+import { flowers } from './flowers.ts'
 import * as yard from './yardItems.ts'
 
 // Built-ins, appliances, plumbing and small wall fixtures, drawn in inches from the item's floor centre.
@@ -354,6 +355,9 @@ export function fitted(k: Kit, g: T.Group, i: Item, r: Room, fabric: T.Material)
     case 'roseBush':
     case 'hibiscus':
       yard.shrub(k, g, i)
+      return true
+    case 'flowers':
+      flowers(k, g, i)
       return true
     default:
       return false
